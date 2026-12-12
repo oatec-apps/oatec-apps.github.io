@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oatec — Modern &amp; Mahremiyet Odaklı Yazılım Stüdyosu</title>
+  <title>Oatec — Yazılım ve Mobil Uygulamalar</title>
   <style>
     :root {
       --bg: #070b14;
@@ -44,9 +44,9 @@
     }
 
     .wrap {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 22px;
+      padding: 0 24px;
     }
 
     header {
@@ -54,7 +54,7 @@
       top: 0;
       z-index: 20;
       backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.8);
+      background: rgba(7, 11, 20, 0.84);
       border-bottom: 1px solid var(--border);
     }
 
@@ -62,35 +62,38 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
-      gap: 16px;
+      min-height: 84px;
+      gap: 20px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
-      font-weight: 700;
-      font-size: 18px;
-      letter-spacing: -0.02em;
+      gap: 14px;
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: -0.025em;
+      color: #ffffff;
     }
 
     .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
       border: 1px solid var(--border-strong);
       background: var(--surface-2);
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
-      font-size: 14px;
+      gap: 24px;
+      font-size: 14.5px;
+      font-weight: 500;
       color: var(--muted);
     }
 
@@ -99,10 +102,10 @@
     }
 
     .hero {
-      padding: 64px 0 46px;
+      padding: 68px 0 48px;
       display: grid;
-      grid-template-columns: 1.2fr 0.9fr;
-      gap: 28px;
+      grid-template-columns: 1.18fr 0.92fr;
+      gap: 32px;
       align-items: center;
     }
 
@@ -110,9 +113,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--emerald);
       background: rgba(16, 185, 129, 0.11);
@@ -128,8 +131,8 @@
     }
 
     h1 {
-      font-size: clamp(32px, 5vw, 48px);
-      line-height: 1.12;
+      font-size: clamp(34px, 5vw, 52px);
+      line-height: 1.1;
       letter-spacing: -0.03em;
       margin-bottom: 16px;
       font-weight: 800;
@@ -143,9 +146,9 @@
 
     .hero-sub {
       color: var(--muted);
-      font-size: 16px;
+      font-size: 16.5px;
       max-width: 56ch;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .cta-row {
@@ -161,7 +164,7 @@
       gap: 8px;
       padding: 12px 20px;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 600;
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -184,19 +187,20 @@
     .hero-panel {
       background: linear-gradient(180deg, rgba(19, 29, 51, 0.92), rgba(14, 21, 37, 0.96));
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
 
     .stone-stage {
-      border-radius: 14px;
+      border-radius: 16px;
       border: 1px solid var(--border);
-      background: radial-gradient(circle at 50% 35%, rgba(34, 211, 238, 0.12), rgba(7, 11, 20, 0.85));
-      aspect-ratio: 1 / 1;
+      background: radial-gradient(circle at 50% 40%, rgba(34, 211, 238, 0.14), rgba(7, 11, 20, 0.88));
+      min-height: 290px;
       display: grid;
       place-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      padding: 20px;
     }
 
     .panel-caption {
@@ -204,23 +208,23 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 4px 2px 0;
+      padding: 2px 2px 0;
     }
 
     .panel-caption strong {
       display: block;
-      font-size: 14px;
+      font-size: 15px;
     }
 
     .panel-caption span {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--muted);
     }
 
     .badge-chip {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
       border-radius: 999px;
       background: rgba(34, 211, 238, 0.12);
       color: var(--cyan);
@@ -246,75 +250,27 @@
       font-size: 14.5px;
     }
 
-    .app-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-    }
-
-    .app-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .app-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .edition-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill-demo, .pill-pro {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
-    }
-
-    .pill-demo {
-      background: rgba(148, 163, 184, 0.14);
-      color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-    }
-
-    .pill-pro {
-      background: rgba(16, 185, 129, 0.14);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.3);
-    }
-
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 18px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 18px;
+      padding: 22px;
     }
 
     .card h3 {
-      font-size: 15.5px;
+      font-size: 16px;
       margin-bottom: 8px;
       color: #ffffff;
     }
 
     .card p {
-      font-size: 13.8px;
+      font-size: 14px;
       color: var(--muted);
     }
 
@@ -322,7 +278,7 @@
       background: linear-gradient(135deg, rgba(19, 29, 51, 0.95), rgba(14, 21, 37, 0.95));
       border: 1px solid var(--border-strong);
       border-radius: 20px;
-      padding: 26px;
+      padding: 28px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -366,6 +322,13 @@
       .hero {
         padding-top: 40px;
       }
+      .brand {
+        font-size: 21px;
+      }
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+      }
       .nav-links {
         gap: 14px;
         font-size: 13px;
@@ -378,17 +341,18 @@
     <div class="wrap nav">
       <a class="brand" href="#">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <ellipse cx="12" cy="18" rx="7.5" ry="2.4" fill="#334155"/>
-            <ellipse cx="12" cy="13.5" rx="6" ry="2.1" fill="#22d3ee"/>
-            <ellipse cx="12" cy="9.5" rx="4.5" ry="1.8" fill="#10b981"/>
-            <ellipse cx="12" cy="6" rx="3" ry="1.4" fill="#f472b6"/>
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+            <ellipse cx="16" cy="24.5" rx="10.5" ry="3.2" fill="#334155"/>
+            <ellipse cx="16" cy="19" rx="8.5" ry="2.8" fill="#0ea5e9"/>
+            <ellipse cx="16" cy="14" rx="6.5" ry="2.4" fill="#10b981"/>
+            <ellipse cx="16" cy="9.5" rx="4.6" ry="2" fill="#f59e0b"/>
+            <ellipse cx="16" cy="5.8" rx="3.1" ry="1.5" fill="#ec4899"/>
           </svg>
         </span>
         <span>Oatec</span>
       </a>
       <nav class="nav-links">
-        <a href="#uygulamalar">Uygulamalar</a>
+        <a href="#alanlar">Çalışma Alanları</a>
         <a href="#yaklasim">Yaklaşımımız</a>
         <a href="./privacy.html">Gizlilik</a>
         <a href="#iletisim">İletişim</a>
@@ -402,74 +366,57 @@
         <div>
           <div class="pill">
             <span class="dot"></span>
-            <span>Bağımsız Yazılım &amp; Mahremiyet Odaklı Ürünler</span>
+            <span>Bağımsız Yazılım &amp; Dijital Ürünler</span>
           </div>
-          <h1>Sade, güvenilir ve <span>mahremiyete saygılı</span> uygulamalar.</h1>
+          <h1>Farklı ihtiyaçlar için <span>sade ve sağlam</span> uygulamalar.</h1>
           <p class="hero-sub">
-            <strong>Oatec</strong>; kişisel güvenlik araçlarından gündelik üretkenlik uygulamalarına kadar
-            gereksiz karmaşıklıktan uzak, kullanıcı kontrolünü merkeze alan yazılımlar geliştirir.
+            <strong>Oatec</strong>; gündelik üretkenlikten dijital araçlara, mobil deneyimlerden
+            özel çözümlere kadar her alanda anlaşılır, kararlı ve kullanıcı odaklı yazılımlar üretir.
           </p>
           <div class="cta-row">
-            <a class="btn primary" href="#uygulamalar">Uygulamaları İncele</a>
+            <a class="btn primary" href="#alanlar">Çalışma Alanları</a>
             <a class="btn" href="./privacy.html">Gizlilik Politikası</a>
           </div>
         </div>
 
-        <aside class="hero-panel" aria-label="Dengeli yapı vitrini">
+        <aside class="hero-panel" aria-label="Oatec kimlik vitrini">
           <div class="stone-stage" aria-hidden="true">
-            <svg width="170" height="170" viewBox="0 0 180 180" fill="none">
-              <ellipse cx="90" cy="138" rx="54" ry="16" fill="#293548"/>
-              <ellipse cx="90" cy="114" rx="44" ry="14" fill="#0e7490"/>
-              <ellipse cx="90" cy="92" rx="35" ry="12" fill="#059669"/>
-              <ellipse cx="90" cy="72" rx="26" ry="10" fill="#d97706"/>
-              <ellipse cx="90" cy="54" rx="18" ry="8" fill="#db2777"/>
+            <svg width="230" height="230" viewBox="0 0 240 240" fill="none">
+              <ellipse cx="120" cy="186" rx="74" ry="22" fill="#293548"/>
+              <ellipse cx="120" cy="154" rx="60" ry="19" fill="#0e7490"/>
+              <ellipse cx="120" cy="124" rx="48" ry="16" fill="#059669"/>
+              <ellipse cx="120" cy="96" rx="36" ry="13" fill="#d97706"/>
+              <ellipse cx="120" cy="70" rx="25" ry="10" fill="#db2777"/>
             </svg>
           </div>
           <div class="panel-caption">
             <div>
-              <strong>Denge ve Dayanıklılık</strong>
-              <span>Yerel şifreleme • Sıfır ağ • 15 dil</span>
+              <strong>Oatec</strong>
+              <span>Sade yapı • Çok yönlü üretim • Net tasarım</span>
             </div>
-            <span class="badge-chip">Oatec</span>
+            <span class="badge-chip">Stüdyo</span>
           </div>
         </aside>
       </section>
 
-      <section id="uygulamalar">
+      <section id="alanlar">
         <div class="sec-head">
-          <h2>Uygulamalar</h2>
-          <p>Oatec çatısı altında geliştirilen aktif ürünler.</p>
+          <h2>Çalışma Alanları</h2>
+          <p>Oatec bünyesinde geliştirilen yazılımların ortak temel yaklaşımı.</p>
         </div>
 
-        <div class="app-card">
-          <div class="app-top">
-            <div>
-              <div class="app-title">VeilKey</div>
-              <p style="color: var(--muted); max-width: 62ch; font-size: 14.5px;">
-                Tamamen çevrimdışı çalışan, şifrelerinizi, 2FA/TOTP anahtarlarınızı, bilişsel kilitli
-                kayıtlarınızı, yem kasa senaryolarınızı ve şifreli evraklarınızı cihazınızda güvenle
-                saklayan şifre kasası.
-              </p>
-            </div>
-            <div class="edition-pills">
-              <span class="pill-demo">Demo Sürüm</span>
-              <span class="pill-pro">Pro Sürüm</span>
-            </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Üretkenlik ve Araçlar</h3>
+            <p>Günlük iş akışlarını hızlandıran, karmaşadan uzak ve pratik kullanım sunan uygulamalar.</p>
           </div>
-
-          <div class="grid-3">
-            <div class="card">
-              <h3>Çok Katmanlı Kasa</h3>
-              <p>Şifre, 2FA/TOTP, güvenli not, kart/kimlik, bilişsel zihinsel mühür ve şifreli evrak desteği.</p>
-            </div>
-            <div class="card">
-              <h3>Kamuflaj &amp; Yem Kasa</h3>
-              <p>Farklı vitrin modları, ayrı yem PIN katmanı ve kopyalanan hassas veriler için pano temizliği.</p>
-            </div>
-            <div class="card">
-              <h3>Taşınabilir Şifreli Yedek</h3>
-              <p>Çevrimdışı dışa aktarım ve içe aktarım desteğiyle verilerinizi cihazlar arasında güvenle taşıyın.</p>
-            </div>
+          <div class="card">
+            <h3>Dijital Deneyim</h3>
+            <p>Farklı ekran boyutlarına ve kullanıcı alışkanlıklarına uyum sağlayan akıcı arayüzler.</p>
+          </div>
+          <div class="card">
+            <h3>Çoklu Platform &amp; Dil</h3>
+            <p>Farklı dilleri ve sürümleri tek bir düzenli mimari üzerinde sürdürebilen esnek altyapı.</p>
           </div>
         </div>
       </section>
@@ -477,20 +424,20 @@
       <section id="yaklasim">
         <div class="sec-head">
           <h2>Yaklaşımımız</h2>
-          <p>Her yeni Oatec uygulamasında temel aldığımız üç ilke.</p>
+          <p>Her Oatec projesinde koruduğumuz temel prensipler.</p>
         </div>
         <div class="grid-3">
           <div class="card">
-            <h3>Sadelik ve Hız</h3>
-            <p>Arayüzü kalabalık menülerle yormadan, temel işlevlere hızlı ve net erişim sağlarız.</p>
+            <h3>Netlik</h3>
+            <p>Kullanıcıyı yoran gereksiz adımlar yerine doğrudan amaca ulaşan sade ekranlar kurarız.</p>
           </div>
           <div class="card">
-            <h3>Varsayılan Mahremiyet</h3>
-            <p>Kullanıcı verilerini sunuculara taşımadan, yalnızca gerekli olduğu kadar yerel işlem yaparız.</p>
+            <h3>Güvenilirlik</h3>
+            <p>Kararlı çalışan, öngörülebilir ve uzun vadede sürdürülebilir yazılım yapıları oluştururuz.</p>
           </div>
           <div class="card">
-            <h3>Uzun Ömürlü Yapı</h3>
-            <p>Yeni araçlar ve güncellemeler eklendikçe mevcut düzeni ve veri bütünlüğünü koruruz.</p>
+            <h3>Mahremiyet</h3>
+            <p>Kullanıcı verilerine saygı duyan, şeffaf ve gereksiz bağımlılık içermeyen çözümler sunarız.</p>
           </div>
         </div>
       </section>
@@ -499,7 +446,7 @@
         <div class="contact-box">
           <div>
             <h3>İletişim &amp; Destek</h3>
-            <p>Geri bildirim, destek talepleri ve gizlilik soruları için doğrudan ulaşabilirsiniz.</p>
+            <p>Sorularınız, geri bildirimleriniz ve iş birliği talepleri için bize ulaşabilirsiniz.</p>
             <div id="copyStatus" class="copy-note"></div>
           </div>
           <div class="cta-row">
