@@ -79,17 +79,11 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      overflow: hidden;
       border: 1px solid var(--border-strong);
       background: var(--surface-2);
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
-    }
-
-    .brand-mark img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
     }
 
     .nav-links {
@@ -191,24 +185,18 @@
       background: linear-gradient(180deg, rgba(19, 29, 51, 0.92), rgba(14, 21, 37, 0.96));
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 20px;
+      padding: 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
 
-    .stone-frame {
+    .stone-stage {
       border-radius: 14px;
-      overflow: hidden;
       border: 1px solid var(--border);
-      background: #e8e6e1;
+      background: radial-gradient(circle at 50% 35%, rgba(34, 211, 238, 0.12), rgba(7, 11, 20, 0.85));
       aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
       margin-bottom: 14px;
-    }
-
-    .stone-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
     }
 
     .panel-caption {
@@ -389,8 +377,13 @@
   <header>
     <div class="wrap nav">
       <a class="brand" href="#">
-        <span class="brand-mark">
-          <img src="./assets/stacked-stones.jpg" alt="Oatec üst üste dizilmiş doğal taşlar" />
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <ellipse cx="12" cy="18" rx="7.5" ry="2.4" fill="#334155"/>
+            <ellipse cx="12" cy="13.5" rx="6" ry="2.1" fill="#22d3ee"/>
+            <ellipse cx="12" cy="9.5" rx="4.5" ry="1.8" fill="#10b981"/>
+            <ellipse cx="12" cy="6" rx="3" ry="1.4" fill="#f472b6"/>
+          </svg>
         </span>
         <span>Oatec</span>
       </a>
@@ -423,8 +416,14 @@
         </div>
 
         <aside class="hero-panel" aria-label="Dengeli yapı vitrini">
-          <div class="stone-frame">
-            <img src="./assets/stacked-stones.jpg" alt="Üst üste dengeli dizilmiş renkli doğal taşlar" />
+          <div class="stone-stage" aria-hidden="true">
+            <svg width="170" height="170" viewBox="0 0 180 180" fill="none">
+              <ellipse cx="90" cy="138" rx="54" ry="16" fill="#293548"/>
+              <ellipse cx="90" cy="114" rx="44" ry="14" fill="#0e7490"/>
+              <ellipse cx="90" cy="92" rx="35" ry="12" fill="#059669"/>
+              <ellipse cx="90" cy="72" rx="26" ry="10" fill="#d97706"/>
+              <ellipse cx="90" cy="54" rx="18" ry="8" fill="#db2777"/>
+            </svg>
           </div>
           <div class="panel-caption">
             <div>
