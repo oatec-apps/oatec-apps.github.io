@@ -15,7 +15,6 @@
       --muted: #94a3b8;
       --cyan: #22d3ee;
       --emerald: #10b981;
-      --indigo: #818cf8;
     }
 
     * {
@@ -50,13 +49,12 @@
       padding: 0 22px;
     }
 
-    /* Navbar */
     header {
       position: sticky;
       top: 0;
       z-index: 20;
       backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.78);
+      background: rgba(7, 11, 20, 0.8);
       border-bottom: 1px solid var(--border);
     }
 
@@ -78,13 +76,20 @@
     }
 
     .brand-mark {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(16, 185, 129, 0.2));
+      overflow: hidden;
       border: 1px solid var(--border-strong);
-      display: grid;
-      place-items: center;
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .nav-links {
@@ -99,11 +104,10 @@
       color: var(--text);
     }
 
-    /* Hero */
     .hero {
-      padding: 68px 0 48px;
+      padding: 64px 0 46px;
       display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
+      grid-template-columns: 1.2fr 0.9fr;
       gap: 28px;
       align-items: center;
     }
@@ -130,7 +134,7 @@
     }
 
     h1 {
-      font-size: clamp(32px, 5vw, 50px);
+      font-size: clamp(32px, 5vw, 48px);
       line-height: 1.12;
       letter-spacing: -0.03em;
       margin-bottom: 16px;
@@ -145,9 +149,9 @@
 
     .hero-sub {
       color: var(--muted);
-      font-size: 16.5px;
-      max-width: 58ch;
-      margin-bottom: 26px;
+      font-size: 16px;
+      max-width: 56ch;
+      margin-bottom: 24px;
     }
 
     .cta-row {
@@ -163,13 +167,13 @@
       gap: 8px;
       padding: 12px 20px;
       border-radius: 12px;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
     .btn:hover {
@@ -184,45 +188,43 @@
     }
 
     .hero-panel {
-      background: linear-gradient(180deg, rgba(19, 29, 51, 0.9), rgba(14, 21, 37, 0.95));
+      background: linear-gradient(180deg, rgba(19, 29, 51, 0.92), rgba(14, 21, 37, 0.96));
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 24px;
+      padding: 20px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
 
-    .panel-label {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--cyan);
-      font-weight: 700;
+    .stone-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #e8e6e1;
+      aspect-ratio: 1 / 1;
       margin-bottom: 14px;
     }
 
-    .metric-list {
-      display: grid;
-      gap: 12px;
+    .stone-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .metric-item {
-      padding: 13px 15px;
-      border-radius: 14px;
-      background: rgba(7, 11, 20, 0.65);
-      border: 1px solid var(--border);
+    .panel-caption {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      padding: 4px 2px 0;
     }
 
-    .metric-item strong {
+    .panel-caption strong {
       display: block;
       font-size: 14px;
-      color: var(--text);
     }
 
-    .metric-item span {
+    .panel-caption span {
       font-size: 12.5px;
       color: var(--muted);
     }
@@ -237,7 +239,6 @@
       white-space: nowrap;
     }
 
-    /* Sections */
     section {
       padding: 36px 0;
     }
@@ -364,10 +365,6 @@
       margin-top: 24px;
       color: var(--muted);
       font-size: 13.5px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
     }
 
     footer a:hover {
@@ -379,7 +376,7 @@
         grid-template-columns: 1fr;
       }
       .hero {
-        padding-top: 44px;
+        padding-top: 40px;
       }
       .nav-links {
         gap: 14px;
@@ -392,11 +389,8 @@
   <header>
     <div class="wrap nav">
       <a class="brand" href="#">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="M12 3L4.5 6.5V12.2C4.5 17.1 7.7 21.6 12 23C16.3 21.6 19.5 17.1 19.5 12.2V6.5L12 3Z" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"/>
-            <circle cx="12" cy="12" r="2.5" fill="#10b981"/>
-          </svg>
+        <span class="brand-mark">
+          <img src="./assets/stacked-stones.jpg" alt="Oatec üst üste dizilmiş doğal taşlar" />
         </span>
         <span>Oatec</span>
       </a>
@@ -428,30 +422,16 @@
           </div>
         </div>
 
-        <aside class="hero-panel" aria-label="Temel ilkeler">
-          <div class="panel-label">Tasarım Standardı</div>
-          <div class="metric-list">
-            <div class="metric-item">
-              <div>
-                <strong>Sıfır Ağ &amp; Sıfır İzleyici</strong>
-                <span>Gereksiz izin veya dış sunucu bağımlılığı yok</span>
-              </div>
-              <span class="badge-chip">Yerel</span>
+        <aside class="hero-panel" aria-label="Dengeli yapı vitrini">
+          <div class="stone-frame">
+            <img src="./assets/stacked-stones.jpg" alt="Üst üste dengeli dizilmiş renkli doğal taşlar" />
+          </div>
+          <div class="panel-caption">
+            <div>
+              <strong>Denge ve Dayanıklılık</strong>
+              <span>Yerel şifreleme • Sıfır ağ • 15 dil</span>
             </div>
-            <div class="metric-item">
-              <div>
-                <strong>Çok Dilli Deneyim</strong>
-                <span>Farklı dillerde tutarlı ve erişilebilir arayüz</span>
-              </div>
-              <span class="badge-chip">15 Dil</span>
-            </div>
-            <div class="metric-item">
-              <div>
-                <strong>Şeffaf Veri Kontrolü</strong>
-                <span>Veri sahipliği ve dışa aktarım kullanıcıda</span>
-              </div>
-              <span class="badge-chip">KVKK / GDPR</span>
-            </div>
+            <span class="badge-chip">Oatec</span>
           </div>
         </aside>
       </section>
