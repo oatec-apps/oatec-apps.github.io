@@ -15,6 +15,7 @@
       --muted: #94a3b8;
       --cyan: #22d3ee;
       --emerald: #10b981;
+      --amber: #f59e0b;
     }
 
     * {
@@ -54,7 +55,7 @@
       top: 0;
       z-index: 20;
       backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.84);
+      background: rgba(7, 11, 20, 0.85);
       border-bottom: 1px solid var(--border);
     }
 
@@ -64,6 +65,7 @@
       justify-content: space-between;
       min-height: 84px;
       gap: 20px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -91,10 +93,11 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       font-size: 14.5px;
       font-weight: 500;
       color: var(--muted);
+      flex-wrap: wrap;
     }
 
     .nav-links a:hover {
@@ -102,7 +105,7 @@
     }
 
     .hero {
-      padding: 68px 0 48px;
+      padding: 60px 0 42px;
       display: grid;
       grid-template-columns: 1.18fr 0.92fr;
       gap: 32px;
@@ -131,8 +134,8 @@
     }
 
     h1 {
-      font-size: clamp(34px, 5vw, 52px);
-      line-height: 1.1;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.12;
       letter-spacing: -0.03em;
       margin-bottom: 16px;
       font-weight: 800;
@@ -146,9 +149,9 @@
 
     .hero-sub {
       color: var(--muted);
-      font-size: 16.5px;
-      max-width: 56ch;
-      margin-bottom: 26px;
+      font-size: 16px;
+      max-width: 58ch;
+      margin-bottom: 24px;
     }
 
     .cta-row {
@@ -162,9 +165,9 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 12px;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -188,7 +191,7 @@
       background: linear-gradient(180deg, rgba(19, 29, 51, 0.92), rgba(14, 21, 37, 0.96));
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 24px;
+      padding: 22px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
 
@@ -196,11 +199,11 @@
       border-radius: 16px;
       border: 1px solid var(--border);
       background: radial-gradient(circle at 50% 40%, rgba(34, 211, 238, 0.14), rgba(7, 11, 20, 0.88));
-      min-height: 290px;
+      min-height: 250px;
       display: grid;
       place-items: center;
-      margin-bottom: 16px;
-      padding: 20px;
+      margin-bottom: 14px;
+      padding: 16px;
     }
 
     .panel-caption {
@@ -208,7 +211,6 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 2px 2px 0;
     }
 
     .panel-caption strong {
@@ -236,7 +238,7 @@
     }
 
     .sec-head {
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .sec-head h2 {
@@ -250,17 +252,58 @@
       font-size: 14.5px;
     }
 
+    .app-showcase {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .app-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .app-desc {
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 64ch;
+    }
+
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 18px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .app-showcase .card {
+      background: rgba(7, 11, 20, 0.55);
     }
 
     .card h3 {
@@ -270,15 +313,66 @@
     }
 
     .card p {
-      font-size: 14px;
+      font-size: 13.8px;
       color: var(--muted);
+    }
+
+    .edition-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .edition-card.pro {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.06), rgba(14, 21, 37, 0.96));
+    }
+
+    .edition-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .edition-badge.demo {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+    }
+
+    .edition-badge.pro {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .feature-list li {
+      color: var(--muted);
+    }
+
+    .feature-list li strong {
+      color: var(--text);
     }
 
     .contact-box {
       background: linear-gradient(135deg, rgba(19, 29, 51, 0.95), rgba(14, 21, 37, 0.95));
       border: 1px solid var(--border-strong);
       border-radius: 20px;
-      padding: 28px;
+      padding: 26px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -316,7 +410,7 @@
     }
 
     @media (max-width: 860px) {
-      .hero, .grid-3 {
+      .hero, .grid-3, .grid-2 {
         grid-template-columns: 1fr;
       }
       .hero {
@@ -328,10 +422,6 @@
       .brand-mark {
         width: 42px;
         height: 42px;
-      }
-      .nav-links {
-        gap: 14px;
-        font-size: 13px;
       }
     }
   </style>
@@ -352,8 +442,8 @@
         <span>Oatec</span>
       </a>
       <nav class="nav-links">
-        <a href="#alanlar">Çalışma Alanları</a>
-        <a href="#yaklasim">Yaklaşımımız</a>
+        <a href="#uygulamalar">Uygulamalar</a>
+        <a href="#demo-pro">Demo ve Pro</a>
         <a href="./privacy.html">Gizlilik</a>
         <a href="#iletisim">İletişim</a>
       </nav>
@@ -366,22 +456,24 @@
         <div>
           <div class="pill">
             <span class="dot"></span>
-            <span>Bağımsız Yazılım &amp; Dijital Ürünler</span>
+            <span>Oatec Yazılım • Uygulama Vitrini</span>
           </div>
-          <h1>Farklı ihtiyaçlar için <span>sade ve sağlam</span> uygulamalar.</h1>
+          <h1>Üretilen uygulamalar, <span>özellikler</span> ve sürümler.</h1>
           <p class="hero-sub">
-            <strong>Oatec</strong>; gündelik üretkenlikten dijital araçlara, mobil deneyimlerden
-            özel çözümlere kadar her alanda anlaşılır, kararlı ve kullanıcı odaklı yazılımlar üretir.
+            <strong>Oatec</strong> tarafından geliştirilen uygulamaları, temel program özelliklerini ve
+            ücretsiz/deneme (<strong>Demo</strong>) ile tam sürüm (<strong>Pro</strong>) arasındaki
+            farkları tek sayfada inceleyebilirsiniz.
           </p>
           <div class="cta-row">
-            <a class="btn primary" href="#alanlar">Çalışma Alanları</a>
+            <a class="btn primary" href="#uygulamalar">Uygulamalara Git</a>
+            <a class="btn" href="#demo-pro">Demo ve Pro Farkları</a>
             <a class="btn" href="./privacy.html">Gizlilik Politikası</a>
           </div>
         </div>
 
         <aside class="hero-panel" aria-label="Oatec kimlik vitrini">
           <div class="stone-stage" aria-hidden="true">
-            <svg width="230" height="230" viewBox="0 0 240 240" fill="none">
+            <svg width="210" height="210" viewBox="0 0 240 240" fill="none">
               <ellipse cx="120" cy="186" rx="74" ry="22" fill="#293548"/>
               <ellipse cx="120" cy="154" rx="60" ry="19" fill="#0e7490"/>
               <ellipse cx="120" cy="124" rx="48" ry="16" fill="#059669"/>
@@ -392,52 +484,86 @@
           <div class="panel-caption">
             <div>
               <strong>Oatec</strong>
-              <span>Sade yapı • Çok yönlü üretim • Net tasarım</span>
+              <span>Çoklu dil • Modüler yapı • Düzenli sürümler</span>
             </div>
-            <span class="badge-chip">Stüdyo</span>
+            <span class="badge-chip">Uygulamalar</span>
           </div>
         </aside>
       </section>
 
-      <section id="alanlar">
+      <section id="uygulamalar">
         <div class="sec-head">
-          <h2>Çalışma Alanları</h2>
-          <p>Oatec bünyesinde geliştirilen yazılımların ortak temel yaklaşımı.</p>
+          <h2>Üretilen Uygulamalar ve Program Özellikleri</h2>
+          <p>Oatec bünyesinde hazırlanan uygulamalar ve öne çıkan kullanım özellikleri.</p>
         </div>
 
-        <div class="grid-3">
-          <div class="card">
-            <h3>Üretkenlik ve Araçlar</h3>
-            <p>Günlük iş akışlarını hızlandıran, karmaşadan uzak ve pratik kullanım sunan uygulamalar.</p>
+        <div class="app-showcase">
+          <div class="app-header">
+            <div>
+              <div class="app-title">VeilKey</div>
+              <p class="app-desc">
+                Farklı kayıt türlerini düzenli yönetmek, arayüz görünümünü özelleştirmek ve
+                yedekleme süreçlerini kontrol etmek için geliştirilmiş uygulama.
+              </p>
+            </div>
+            <div class="cta-row">
+              <a class="btn primary" href="#demo-pro">Sürümleri Karşılaştır</a>
+              <a class="btn" href="./privacy.html">Gizlilik Detayları</a>
+            </div>
           </div>
-          <div class="card">
-            <h3>Dijital Deneyim</h3>
-            <p>Farklı ekran boyutlarına ve kullanıcı alışkanlıklarına uyum sağlayan akıcı arayüzler.</p>
-          </div>
-          <div class="card">
-            <h3>Çoklu Platform &amp; Dil</h3>
-            <p>Farklı dilleri ve sürümleri tek bir düzenli mimari üzerinde sürdürebilen esnek altyapı.</p>
+
+          <div class="grid-3">
+            <div class="card">
+              <h3>Düzenli Kayıt ve Kategori Yapısı</h3>
+              <p>Farklı veri türlerini ayrı bölümlerde tutma, hızlı arama ve düzenli kullanım akışı.</p>
+            </div>
+            <div class="card">
+              <h3>Görünüm ve Dil Seçenekleri</h3>
+              <p>Çoklu dil desteği, farklı ekran görünümleri ve kişisel kullanım tercihlerine uyum.</p>
+            </div>
+            <div class="card">
+              <h3>Yedekleme ve Sürüm Desteği</h3>
+              <p>Ayrı paket yapısıyla temel kullanım veya genişletilmiş sürüm seçenekleri.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="yaklasim">
+      <section id="demo-pro">
         <div class="sec-head">
-          <h2>Yaklaşımımız</h2>
-          <p>Her Oatec projesinde koruduğumuz temel prensipler.</p>
+          <h2>Demo ve Pro Sürüm Farkları</h2>
+          <p>İki ayrı paket yapısında sunulan kapsam ve kullanım farkları.</p>
         </div>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Netlik</h3>
-            <p>Kullanıcıyı yoran gereksiz adımlar yerine doğrudan amaca ulaşan sade ekranlar kurarız.</p>
+
+        <div class="grid-2">
+          <div class="edition-card">
+            <div>
+              <span class="edition-badge demo">Demo Sürüm</span>
+              <h3>Temel Deneme Paketi</h3>
+              <ul class="feature-list">
+                <li><strong>Amaç:</strong> Uygulamanın temel arayüzünü ve işleyişini deneme.</li>
+                <li><strong>Kapasite:</strong> Başlangıç/deneme kullanım sınırları dahilinde çalışma.</li>
+                <li><strong>Paket Yapısı:</strong> Ayrı uygulama paketi olarak kurulabilir.</li>
+              </ul>
+            </div>
+            <div class="cta-row">
+              <a class="btn" href="#iletisim">Demo Hakkında Bilgi Al</a>
+            </div>
           </div>
-          <div class="card">
-            <h3>Güvenilirlik</h3>
-            <p>Kararlı çalışan, öngörülebilir ve uzun vadede sürdürülebilir yazılım yapıları oluştururuz.</p>
-          </div>
-          <div class="card">
-            <h3>Mahremiyet</h3>
-            <p>Kullanıcı verilerine saygı duyan, şeffaf ve gereksiz bağımlılık içermeyen çözümler sunarız.</p>
+
+          <div class="edition-card pro">
+            <div>
+              <span class="edition-badge pro">Pro Sürüm</span>
+              <h3>Tam Sürüm Paketi</h3>
+              <ul class="feature-list">
+                <li><strong>Amaç:</strong> Tüm program özelliklerine sınırsız/genişletilmiş erişim.</li>
+                <li><strong>Kapasite:</strong> Genişletilmiş kullanım ve tam özellik seti.</li>
+                <li><strong>Paket Yapısı:</strong> Demo ile çakışmayan ayrı Pro paket kimliği.</li>
+              </ul>
+            </div>
+            <div class="cta-row">
+              <a class="btn primary" href="#iletisim">Pro Sürüm Bilgisi</a>
+            </div>
           </div>
         </div>
       </section>
@@ -445,8 +571,8 @@
       <section id="iletisim">
         <div class="contact-box">
           <div>
-            <h3>İletişim &amp; Destek</h3>
-            <p>Sorularınız, geri bildirimleriniz ve iş birliği talepleri için bize ulaşabilirsiniz.</p>
+            <h3>Uygulama Yönlendirme &amp; İletişim</h3>
+            <p>Mağaza bağlantıları, sürüm soruları ve destek talepleri için ulaşabilirsiniz.</p>
             <div id="copyStatus" class="copy-note"></div>
           </div>
           <div class="cta-row">
@@ -464,6 +590,8 @@
     <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; width: 100%; gap: 12px;">
       <span>© 2026 Oatec. Tüm hakları saklıdır.</span>
       <div style="display: flex; gap: 18px;">
+        <a href="#uygulamalar">Uygulamalar</a>
+        <a href="#demo-pro">Demo / Pro</a>
         <a href="./privacy.html">Gizlilik Politikası</a>
         <a href="mailto:oatec.apps@proton.me">oatec.apps@proton.me</a>
       </div>
