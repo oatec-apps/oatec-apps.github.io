@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oatec — Modern &amp; Mahremiyet Odaklı Yazılım Stüdyosu</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0e1525;
+      --surface-2: #131d33;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(34, 211, 238, 0.32);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.09), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 64px 0 46px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 56ch;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(241, 245, 249, 0.28);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--cyan), #38bdf8);
+      color: #041019;
+      border-color: transparent;
+    }
+
+    .hero-panel {
+      background: linear-gradient(180deg, rgba(19, 29, 51, 0.92), rgba(14, 21, 37, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .stone-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #e8e6e1;
+      aspect-ratio: 1 / 1;
+      margin-bottom: 14px;
+    }
+
+    .stone-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .panel-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 2px 0;
+    }
+
+    .panel-caption strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .panel-caption span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .badge-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+
+    section {
+      padding: 36px 0;
+    }
+
+    .sec-head {
+      margin-bottom: 22px;
+    }
+
+    .sec-head h2 {
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    .app-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .app-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .edition-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-demo, .pill-pro {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .pill-demo {
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .pill-pro {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 15.5px;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .card p {
+      font-size: 13.8px;
+      color: var(--muted);
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, rgba(19, 29, 51, 0.95), rgba(14, 21, 37, 0.95));
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .contact-box h3 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .copy-note {
+      font-size: 12.5px;
+      color: var(--emerald);
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 40px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    footer a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      .hero, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 40px;
+      }
+      .nav-links {
+        gap: 14px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">
+          <img src="./assets/stacked-stones.jpg" alt="Oatec üst üste dizilmiş doğal taşlar" />
+        </span>
+        <span>Oatec</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#uygulamalar">Uygulamalar</a>
+        <a href="#yaklasim">Yaklaşımımız</a>
+        <a href="./privacy.html">Gizlilik</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <div>
+          <div class="pill">
+            <span class="dot"></span>
+            <span>Bağımsız Yazılım &amp; Mahremiyet Odaklı Ürünler</span>
+          </div>
+          <h1>Sade, güvenilir ve <span>mahremiyete saygılı</span> uygulamalar.</h1>
+          <p class="hero-sub">
+            <strong>Oatec</strong>; kişisel güvenlik araçlarından gündelik üretkenlik uygulamalarına kadar
+            gereksiz karmaşıklıktan uzak, kullanıcı kontrolünü merkeze alan yazılımlar geliştirir.
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="#uygulamalar">Uygulamaları İncele</a>
+            <a class="btn" href="./privacy.html">Gizlilik Politikası</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Dengeli yapı vitrini">
+          <div class="stone-frame">
+            <img src="./assets/stacked-stones.jpg" alt="Üst üste dengeli dizilmiş renkli doğal taşlar" />
+          </div>
+          <div class="panel-caption">
+            <div>
+              <strong>Denge ve Dayanıklılık</strong>
+              <span>Yerel şifreleme • Sıfır ağ • 15 dil</span>
+            </div>
+            <span class="badge-chip">Oatec</span>
+          </div>
+        </aside>
+      </section>
+
+      <section id="uygulamalar">
+        <div class="sec-head">
+          <h2>Uygulamalar</h2>
+          <p>Oatec çatısı altında geliştirilen aktif ürünler.</p>
+        </div>
+
+        <div class="app-card">
+          <div class="app-top">
+            <div>
+              <div class="app-title">VeilKey</div>
+              <p style="color: var(--muted); max-width: 62ch; font-size: 14.5px;">
+                Tamamen çevrimdışı çalışan, şifrelerinizi, 2FA/TOTP anahtarlarınızı, bilişsel kilitli
+                kayıtlarınızı, yem kasa senaryolarınızı ve şifreli evraklarınızı cihazınızda güvenle
+                saklayan şifre kasası.
+              </p>
+            </div>
+            <div class="edition-pills">
+              <span class="pill-demo">Demo Sürüm</span>
+              <span class="pill-pro">Pro Sürüm</span>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <h3>Çok Katmanlı Kasa</h3>
+              <p>Şifre, 2FA/TOTP, güvenli not, kart/kimlik, bilişsel zihinsel mühür ve şifreli evrak desteği.</p>
+            </div>
+            <div class="card">
+              <h3>Kamuflaj &amp; Yem Kasa</h3>
+              <p>Farklı vitrin modları, ayrı yem PIN katmanı ve kopyalanan hassas veriler için pano temizliği.</p>
+            </div>
+            <div class="card">
+              <h3>Taşınabilir Şifreli Yedek</h3>
+              <p>Çevrimdışı dışa aktarım ve içe aktarım desteğiyle verilerinizi cihazlar arasında güvenle taşıyın.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="yaklasim">
+        <div class="sec-head">
+          <h2>Yaklaşımımız</h2>
+          <p>Her yeni Oatec uygulamasında temel aldığımız üç ilke.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Sadelik ve Hız</h3>
+            <p>Arayüzü kalabalık menülerle yormadan, temel işlevlere hızlı ve net erişim sağlarız.</p>
+          </div>
+          <div class="card">
+            <h3>Varsayılan Mahremiyet</h3>
+            <p>Kullanıcı verilerini sunuculara taşımadan, yalnızca gerekli olduğu kadar yerel işlem yaparız.</p>
+          </div>
+          <div class="card">
+            <h3>Uzun Ömürlü Yapı</h3>
+            <p>Yeni araçlar ve güncellemeler eklendikçe mevcut düzeni ve veri bütünlüğünü koruruz.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="iletisim">
+        <div class="contact-box">
+          <div>
+            <h3>İletişim &amp; Destek</h3>
+            <p>Geri bildirim, destek talepleri ve gizlilik soruları için doğrudan ulaşabilirsiniz.</p>
+            <div id="copyStatus" class="copy-note"></div>
+          </div>
+          <div class="cta-row">
+            <button class="btn primary" type="button" onclick="copyEmail()">
+              oatec.apps@proton.me Kopyala
+            </button>
+            <a class="btn" href="mailto:oatec.apps@proton.me">E-Posta Gönder</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; width: 100%; gap: 12px;">
+      <span>© 2026 Oatec. Tüm hakları saklıdır.</span>
+      <div style="display: flex; gap: 18px;">
+        <a href="./privacy.html">Gizlilik Politikası</a>
+        <a href="mailto:oatec.apps@proton.me">oatec.apps@proton.me</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copyEmail() {
+      const email = "oatec.apps@proton.me";
+      const statusEl = document.getElementById("copyStatus");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () {
+          statusEl.textContent = "E-posta adresi panoya kopyalandı: " + email;
+        }).catch(function () {
+          statusEl.textContent = "Adres: " + email;
+        });
+      } else {
+        statusEl.textContent = "Adres: " + email;
+      }
+    }
+  </script>
+</body>
+</html>
