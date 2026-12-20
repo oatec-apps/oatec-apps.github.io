@@ -233,35 +233,8 @@
       flex-shrink: 0;
     }
 
-    .app-cover.placeholder {
-      display: grid;
-      place-items: center;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      border-style: dashed;
-    }
-
     .app-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
     .app-title { font-size: 22px; font-weight: 800; color: #ffffff; }
-
-    .status-pill {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.3);
-    }
-
-    .status-pill.beta {
-      background: rgba(245, 158, 11, 0.14);
-      color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.32);
-    }
-
     .app-desc { color: var(--muted); font-size: 14.5px; }
 
     .media-block {
@@ -293,6 +266,12 @@
       overflow: hidden;
       border: 1px solid var(--border);
       background: rgba(7, 11, 20, 0.75);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
     }
 
     .shot-card img {
@@ -460,14 +439,15 @@
           <article class="app-showcase vimeso">
             <div class="app-header">
               <div class="app-identity">
-                <!-- Vimeso görselleri şimdilik boş bırakıldı -->
-                <div class="app-cover placeholder" aria-label="Vimeso görseli yakında eklenecek">
-                  YAKINDA
-                </div>
+                <img
+                  class="app-cover"
+                  src="./assets/vimeso.kapak.jpeg"
+                  alt="Vimeso kapak görseli"
+                  onerror="this.style.display='none'"
+                />
                 <div>
                   <div class="app-title-row">
                     <div class="app-title">Vimeso</div>
-                    <span class="status-pill beta">Kapalı Test • Android</span>
                   </div>
                   <p class="app-desc">
                     Telefon galerisini hızla temizlemek, benzer fotoğrafları gruplamak ve videoları
@@ -495,6 +475,50 @@
                 <p>Uygulama içi dil seçici, Arapça RTL yerleşimi, açık/koyu tema ve Pro yükseltme seçeneği.</p>
               </div>
             </div>
+
+            <div class="media-block">
+              <div>
+                <div class="media-label">Vimeso Kapak ve Tanıtım Görselleri</div>
+                <div class="media-strip">
+                  <figure class="shot-card">
+                    <a href="./assets/vimeso.kapak.jpeg" target="_blank" rel="noopener">
+                      <img src="./assets/vimeso.kapak.jpeg" alt="Vimeso Kapak" onerror="this.closest('.shot-card').style.display='none'" />
+                      <figcaption class="shot-cap">Vimeso Kapak</figcaption>
+                    </a>
+                  </figure>
+                  <figure class="shot-card">
+                    <a href="./assets/vimeso1.jpeg" target="_blank" rel="noopener">
+                      <img src="./assets/vimeso1.jpeg" alt="Vimeso Tanıtım 1" onerror="this.closest('.shot-card').style.display='none'" />
+                      <figcaption class="shot-cap">Vimeso 1</figcaption>
+                    </a>
+                  </figure>
+                  <figure class="shot-card">
+                    <a href="./assets/vimeso2.jpeg" target="_blank" rel="noopener">
+                      <img src="./assets/vimeso2.jpeg" alt="Vimeso Tanıtım 2" onerror="this.closest('.shot-card').style.display='none'" />
+                      <figcaption class="shot-cap">Vimeso 2</figcaption>
+                    </a>
+                  </figure>
+                  <figure class="shot-card">
+                    <a href="./assets/vimeso3.jpeg" target="_blank" rel="noopener">
+                      <img src="./assets/vimeso3.jpeg" alt="Vimeso Tanıtım 3" onerror="this.closest('.shot-card').style.display='none'" />
+                      <figcaption class="shot-cap">Vimeso 3</figcaption>
+                    </a>
+                  </figure>
+                  <figure class="shot-card">
+                    <a href="./assets/vimeso4.jpeg" target="_blank" rel="noopener">
+                      <img src="./assets/vimeso4.jpeg" alt="Vimeso Tanıtım 4" onerror="this.closest('.shot-card').style.display='none'" />
+                      <figcaption class="shot-cap">Vimeso 4</figcaption>
+                    </a>
+                  </figure>
+                  <figure class="shot-card">
+                    <a href="./assets/vimeso5.jpeg" target="_blank" rel="noopener">
+                      <img src="./assets/vimeso5.jpeg" alt="Vimeso Tanıtım 5" onerror="this.closest('.shot-card').style.display='none'" />
+                      <figcaption class="shot-cap">Vimeso 5</figcaption>
+                    </a>
+                  </figure>
+                </div>
+              </div>
+            </div>
           </article>
 
           <article class="app-showcase">
@@ -506,9 +530,9 @@
                   alt="Zepav kapak görseli"
                   onerror="this.style.display='none'"
                 />
-                 <div class="app-title-row">
+                <div>
+                  <div class="app-title-row">
                     <div class="app-title">Zepav</div>
-                    <span class="status-pill beta">Kapalı Test • Android</span>
                   </div>
                   <p class="app-desc">
                     Şifreleri, 2FA/TOTP anahtarlarını, notları ve şifreli evrakları sıfır sunucu ve
@@ -539,23 +563,37 @@
 
             <div class="media-block">
               <div>
-                <div class="media-label">Zepav Demo Tanıtım Görselleri</div>
+                <div class="media-label">Zepav Demo Kapak ve Tanıtım Görselleri</div>
                 <div class="media-strip">
                   <figure class="shot-card">
-                    <img src="./assets/zepav.demo1.jpeg" alt="Zepav Demo 1" onerror="this.closest('.shot-card').style.display='none'" />
-                    <figcaption class="shot-cap">Demo 1</figcaption>
+                    <a href="./assets/zepav.demo.kapak.jpeg" target="_blank" rel="noopener">
+                      <img src="./assets/zepav.demo.kapak.jpeg" alt="Zepav Demo Kapak" onerror="this.closest('.shot-card').style.display='none'" />
+                      <figcaption class="shot-cap">Demo Kapak</figcaption>
+                    </a>
                   </figure>
                   <figure class="shot-card">
-                    <img src="./assets/zepav.demo2.jpeg" alt="Zepav Demo 2" onerror="this.closest('.shot-card').style.display='none'" />
-                    <figcaption class="shot-cap">Demo 2</figcaption>
+                    <a href="./assets/zepav.demo1.jpeg" target="_blank" rel="noopener">
+                      <img src="./assets/zepav.demo1.jpeg" alt="Zepav Demo 1" onerror="this.closest('.shot-card').style.display='none'" />
+                      <figcaption class="shot-cap">Demo 1</figcaption>
+                    </a>
                   </figure>
                   <figure class="shot-card">
-                    <img src="./assets/zepav.demo3.jpeg" alt="Zepav Demo 3" onerror="this.closest('.shot-card').style.display='none'" />
-                    <figcaption class="shot-cap">Demo 3</figcaption>
+                    <a href="./assets/zepav.demo2.jpeg" target="_blank" rel="noopener">
+                      <img src="./assets/zepav.demo2.jpeg" alt="Zepav Demo 2" onerror="this.closest('.shot-card').style.display='none'" />
+                      <figcaption class="shot-cap">Demo 2</figcaption>
+                    </a>
                   </figure>
                   <figure class="shot-card">
-                    <img src="./assets/zepav.demo4.jpeg" alt="Zepav Demo 4" onerror="this.closest('.shot-card').style.display='none'" />
-                    <figcaption class="shot-cap">Demo 4</figcaption>
+                    <a href="./assets/zepav.demo3.jpeg" target="_blank" rel="noopener">
+                      <img src="./assets/zepav.demo3.jpeg" alt="Zepav Demo 3" onerror="this.closest('.shot-card').style.display='none'" />
+                      <figcaption class="shot-cap">Demo 3</figcaption>
+                    </a>
+                  </figure>
+                  <figure class="shot-card">
+                    <a href="./assets/zepav.demo4.jpeg" target="_blank" rel="noopener">
+                      <img src="./assets/zepav.demo4.jpeg" alt="Zepav Demo 4" onerror="this.closest('.shot-card').style.display='none'" />
+                      <figcaption class="shot-cap">Demo 4</figcaption>
+                    </a>
                   </figure>
                 </div>
               </div>
@@ -564,32 +602,46 @@
                 <div class="media-label">Zepav Pro Kapak ve Tanıtım Görselleri</div>
                 <div class="media-strip">
                   <figure class="shot-card">
-                    <img src="./assets/zepav.pro.kapak.jpeg" alt="Zepav Pro Kapak" onerror="this.closest('.shot-card').style.display='none'" />
-                    <figcaption class="shot-cap">Pro Kapak</figcaption>
+                    <a href="./assets/zepav.pro.kapak.jpeg" target="_blank" rel="noopener">
+                      <img src="./assets/zepav.pro.kapak.jpeg" alt="Zepav Pro Kapak" onerror="this.closest('.shot-card').style.display='none'" />
+                      <figcaption class="shot-cap">Pro Kapak</figcaption>
+                    </a>
                   </figure>
                   <figure class="shot-card">
-                    <img src="./assets/zepav.pro1.jpeg" alt="Zepav Pro 1" onerror="this.closest('.shot-card').style.display='none'" />
-                    <figcaption class="shot-cap">Pro 1</figcaption>
+                    <a href="./assets/zepav.pro1.jpeg" target="_blank" rel="noopener">
+                      <img src="./assets/zepav.pro1.jpeg" alt="Zepav Pro 1" onerror="this.closest('.shot-card').style.display='none'" />
+                      <figcaption class="shot-cap">Pro 1</figcaption>
+                    </a>
                   </figure>
                   <figure class="shot-card">
-                    <img src="./assets/zepav.pro2.jpeg" alt="Zepav Pro 2" onerror="this.closest('.shot-card').style.display='none'" />
-                    <figcaption class="shot-cap">Pro 2</figcaption>
+                    <a href="./assets/zepav.pro2.jpeg" target="_blank" rel="noopener">
+                      <img src="./assets/zepav.pro2.jpeg" alt="Zepav Pro 2" onerror="this.closest('.shot-card').style.display='none'" />
+                      <figcaption class="shot-cap">Pro 2</figcaption>
+                    </a>
                   </figure>
                   <figure class="shot-card">
-                    <img src="./assets/zepav.pro3.jpeg" alt="Zepav Pro 3" onerror="this.closest('.shot-card').style.display='none'" />
-                    <figcaption class="shot-cap">Pro 3</figcaption>
+                    <a href="./assets/zepav.pro3.jpeg" target="_blank" rel="noopener">
+                      <img src="./assets/zepav.pro3.jpeg" alt="Zepav Pro 3" onerror="this.closest('.shot-card').style.display='none'" />
+                      <figcaption class="shot-cap">Pro 3</figcaption>
+                    </a>
                   </figure>
                   <figure class="shot-card">
-                    <img src="./assets/zepav.pro4.jpeg" alt="Zepav Pro 4" onerror="this.closest('.shot-card').style.display='none'" />
-                    <figcaption class="shot-cap">Pro 4</figcaption>
+                    <a href="./assets/zepav.pro4.jpeg" target="_blank" rel="noopener">
+                      <img src="./assets/zepav.pro4.jpeg" alt="Zepav Pro 4" onerror="this.closest('.shot-card').style.display='none'" />
+                      <figcaption class="shot-cap">Pro 4</figcaption>
+                    </a>
                   </figure>
                   <figure class="shot-card">
-                    <img src="./assets/zepav.pro5.jpeg" alt="Zepav Pro 5" onerror="this.closest('.shot-card').style.display='none'" />
-                    <figcaption class="shot-cap">Pro 5</figcaption>
+                    <a href="./assets/zepav.pro5.jpeg" target="_blank" rel="noopener">
+                      <img src="./assets/zepav.pro5.jpeg" alt="Zepav Pro 5" onerror="this.closest('.shot-card').style.display='none'" />
+                      <figcaption class="shot-cap">Pro 5</figcaption>
+                    </a>
                   </figure>
                   <figure class="shot-card">
-                    <img src="./assets/zepav.pro6.jpeg" alt="Zepav Pro 6" onerror="this.closest('.shot-card').style.display='none'" />
-                    <figcaption class="shot-cap">Pro 6</figcaption>
+                    <a href="./assets/zepav.pro6.jpeg" target="_blank" rel="noopener">
+                      <img src="./assets/zepav.pro6.jpeg" alt="Zepav Pro 6" onerror="this.closest('.shot-card').style.display='none'" />
+                      <figcaption class="shot-cap">Pro 6</figcaption>
+                    </a>
                   </figure>
                 </div>
               </div>
@@ -641,7 +693,7 @@
         <div class="contact-box">
           <div>
             <h3>Uygulama Yönlendirme &amp; İletişim</h3>
-            <p>Mağaza bağlantıları, kapalı test davetleri, gizlilik soruları ve destek için ulaşabilirsiniz.</p>
+            <p>Mağaza bağlantıları, sürüm soruları, gizlilik detayları ve destek için ulaşabilirsiniz.</p>
             <div id="copyStatus" class="copy-note"></div>
           </div>
           <div class="cta-row">
