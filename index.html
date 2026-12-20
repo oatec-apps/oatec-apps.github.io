@@ -233,16 +233,6 @@
       flex-shrink: 0;
     }
 
-    .app-cover.placeholder {
-      display: grid;
-      place-items: center;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      border-style: dashed;
-    }
-
     .app-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
     .app-title { font-size: 22px; font-weight: 800; color: #ffffff; }
 
@@ -263,6 +253,53 @@
     }
 
     .app-desc { color: var(--muted); font-size: 14.5px; }
+
+    .media-block {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 14px;
+    }
+
+    .media-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .media-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .shot-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.75);
+    }
+
+    .shot-card img {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .shot-cap {
+      padding: 6px 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
@@ -413,10 +450,12 @@
           <article class="app-showcase vimeso">
             <div class="app-header">
               <div class="app-identity">
-                <!-- Vimeso görseli şimdilik boş bırakıldı -->
-                <div class="app-cover placeholder" aria-label="Vimeso görseli yakında eklenecek">
-                  YAKINDA
-                </div>
+                <img
+                  class="app-cover"
+                  src="./assets/vimeso-cover.demo.kapak.jpeg"
+                  alt="Vimeso kapak görseli"
+                  onerror="this.style.display='none'"
+                />
                 <div>
                   <div class="app-title-row">
                     <div class="app-title">Vimeso</div>
@@ -446,6 +485,64 @@
               <div class="card">
                 <h3>15 Dil ve RTL Desteği</h3>
                 <p>Uygulama içi dil seçici, Arapça RTL yerleşimi, açık/koyu tema ve Pro yükseltme seçeneği.</p>
+              </div>
+            </div>
+
+            <div class="media-block">
+              <div>
+                <div class="media-label">Demo Tanıtım Görselleri</div>
+                <div class="media-strip">
+                  <figure class="shot-card">
+                    <img src="./assets/vimeso-cover.demo.tanıtım1.jpeg" alt="Vimeso Demo Tanıtım 1" onerror="this.closest('.shot-card').style.display='none'" />
+                    <figcaption class="shot-cap">Demo 1</figcaption>
+                  </figure>
+                  <figure class="shot-card">
+                    <img src="./assets/vimeso-cover.demo.tanıtım2.jpeg" alt="Vimeso Demo Tanıtım 2" onerror="this.closest('.shot-card').style.display='none'" />
+                    <figcaption class="shot-cap">Demo 2</figcaption>
+                  </figure>
+                  <figure class="shot-card">
+                    <img src="./assets/vimeso-cover.demo.tanıtım3.jpeg" alt="Vimeso Demo Tanıtım 3" onerror="this.closest('.shot-card').style.display='none'" />
+                    <figcaption class="shot-cap">Demo 3</figcaption>
+                  </figure>
+                  <figure class="shot-card">
+                    <img src="./assets/vimeso-cover.demo.tanıtım4.jpeg" alt="Vimeso Demo Tanıtım 4" onerror="this.closest('.shot-card').style.display='none'" />
+                    <figcaption class="shot-cap">Demo 4</figcaption>
+                  </figure>
+                  <figure class="shot-card">
+                    <img src="./assets/vimeso-cover.demo.tanıtım5.jpeg" alt="Vimeso Demo Tanıtım 5" onerror="this.closest('.shot-card').style.display='none'" />
+                    <figcaption class="shot-cap">Demo 5</figcaption>
+                  </figure>
+                  <figure class="shot-card">
+                    <img src="./assets/vimeso-cover.demo.tanıtım6.jpeg" alt="Vimeso Demo Tanıtım 6" onerror="this.closest('.shot-card').style.display='none'" />
+                    <figcaption class="shot-cap">Demo 6</figcaption>
+                  </figure>
+                </div>
+              </div>
+
+              <div>
+                <div class="media-label">Pro Kapak ve Tanıtım Görselleri</div>
+                <div class="media-strip">
+                  <figure class="shot-card">
+                    <img src="./assets/vimeso-cover.pro.kapak.jpeg" alt="Vimeso Pro Kapak" onerror="this.closest('.shot-card').style.display='none'" />
+                    <figcaption class="shot-cap">Pro Kapak</figcaption>
+                  </figure>
+                  <figure class="shot-card">
+                    <img src="./assets/vimeso-cover.pro.tanıtım1.jpeg" alt="Vimeso Pro Tanıtım 1" onerror="this.closest('.shot-card').style.display='none'" />
+                    <figcaption class="shot-cap">Pro 1</figcaption>
+                  </figure>
+                  <figure class="shot-card">
+                    <img src="./assets/vimeso-cover.pro.tanıtım2.jpeg" alt="Vimeso Pro Tanıtım 2" onerror="this.closest('.shot-card').style.display='none'" />
+                    <figcaption class="shot-cap">Pro 2</figcaption>
+                  </figure>
+                  <figure class="shot-card">
+                    <img src="./assets/vimeso-cover.pro.tanıtım3.jpeg" alt="Vimeso Pro Tanıtım 3" onerror="this.closest('.shot-card').style.display='none'" />
+                    <figcaption class="shot-cap">Pro 3</figcaption>
+                  </figure>
+                  <figure class="shot-card">
+                    <img src="./assets/vimeso-cover.pro.tanıtım4.jpeg" alt="Vimeso Pro Tanıtım 4" onerror="this.closest('.shot-card').style.display='none'" />
+                    <figcaption class="shot-cap">Pro 4</figcaption>
+                  </figure>
+                </div>
               </div>
             </div>
           </article>
