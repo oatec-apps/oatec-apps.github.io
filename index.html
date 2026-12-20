@@ -39,8 +39,8 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(10px);
+      background: rgba(7, 11, 20, 0.9);
       border-bottom: 1px solid var(--border);
     }
 
@@ -223,14 +223,26 @@
 
     .app-identity { display: flex; align-items: center; gap: 16px; max-width: 68ch; }
 
+    .app-icon-pair {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
     .app-cover {
-      width: 76px;
-      height: 76px;
+      width: 72px;
+      height: 72px;
       border-radius: 16px;
       object-fit: cover;
       border: 1px solid var(--border-strong);
       background: var(--surface-2);
       flex-shrink: 0;
+    }
+
+    .app-icon-pair .app-cover {
+      width: 64px;
+      height: 64px;
     }
 
     .app-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
@@ -243,6 +255,8 @@
       border-top: 1px solid var(--border);
       display: grid;
       gap: 14px;
+      content-visibility: auto;
+      contain-intrinsic-size: 260px;
     }
 
     .media-label {
@@ -279,6 +293,7 @@
       width: 100%;
       height: 190px;
       object-fit: cover;
+      background: #0b1120;
     }
 
     .shot-cap {
@@ -441,8 +456,11 @@
               <div class="app-identity">
                 <img
                   class="app-cover"
-                  src="./assets/vimeso.kapak.jpeg"
-                  alt="Vimeso kapak görseli"
+                  src="./assets/vimeso.512x512.png"
+                  alt="Vimeso uygulama ikonu"
+                  width="72"
+                  height="72"
+                  decoding="async"
                   onerror="this.style.display='none'"
                 />
                 <div>
@@ -482,37 +500,37 @@
                 <div class="media-strip">
                   <figure class="shot-card">
                     <a href="./assets/vimeso.kapak.jpeg" target="_blank" rel="noopener">
-                      <img src="./assets/vimeso.kapak.jpeg" alt="Vimeso Kapak" onerror="this.closest('.shot-card').style.display='none'" />
+                      <img src="./assets/vimeso.kapak.jpeg" alt="Vimeso Kapak" width="240" height="190" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.shot-card').style.display='none'" />
                       <figcaption class="shot-cap">Vimeso Kapak</figcaption>
                     </a>
                   </figure>
                   <figure class="shot-card">
                     <a href="./assets/vimeso1.jpeg" target="_blank" rel="noopener">
-                      <img src="./assets/vimeso1.jpeg" alt="Vimeso Tanıtım 1" onerror="this.closest('.shot-card').style.display='none'" />
+                      <img src="./assets/vimeso1.jpeg" alt="Vimeso Tanıtım 1" width="240" height="190" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.shot-card').style.display='none'" />
                       <figcaption class="shot-cap">Vimeso 1</figcaption>
                     </a>
                   </figure>
                   <figure class="shot-card">
                     <a href="./assets/vimeso2.jpeg" target="_blank" rel="noopener">
-                      <img src="./assets/vimeso2.jpeg" alt="Vimeso Tanıtım 2" onerror="this.closest('.shot-card').style.display='none'" />
+                      <img src="./assets/vimeso2.jpeg" alt="Vimeso Tanıtım 2" width="240" height="190" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.shot-card').style.display='none'" />
                       <figcaption class="shot-cap">Vimeso 2</figcaption>
                     </a>
                   </figure>
                   <figure class="shot-card">
                     <a href="./assets/vimeso3.jpeg" target="_blank" rel="noopener">
-                      <img src="./assets/vimeso3.jpeg" alt="Vimeso Tanıtım 3" onerror="this.closest('.shot-card').style.display='none'" />
+                      <img src="./assets/vimeso3.jpeg" alt="Vimeso Tanıtım 3" width="240" height="190" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.shot-card').style.display='none'" />
                       <figcaption class="shot-cap">Vimeso 3</figcaption>
                     </a>
                   </figure>
                   <figure class="shot-card">
                     <a href="./assets/vimeso4.jpeg" target="_blank" rel="noopener">
-                      <img src="./assets/vimeso4.jpeg" alt="Vimeso Tanıtım 4" onerror="this.closest('.shot-card').style.display='none'" />
+                      <img src="./assets/vimeso4.jpeg" alt="Vimeso Tanıtım 4" width="240" height="190" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.shot-card').style.display='none'" />
                       <figcaption class="shot-cap">Vimeso 4</figcaption>
                     </a>
                   </figure>
                   <figure class="shot-card">
                     <a href="./assets/vimeso5.jpeg" target="_blank" rel="noopener">
-                      <img src="./assets/vimeso5.jpeg" alt="Vimeso Tanıtım 5" onerror="this.closest('.shot-card').style.display='none'" />
+                      <img src="./assets/vimeso5.jpeg" alt="Vimeso Tanıtım 5" width="240" height="190" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.shot-card').style.display='none'" />
                       <figcaption class="shot-cap">Vimeso 5</figcaption>
                     </a>
                   </figure>
@@ -524,12 +542,30 @@
           <article class="app-showcase">
             <div class="app-header">
               <div class="app-identity">
-                <img
-                  class="app-cover"
-                  src="./assets/zepav.demo.kapak.jpeg"
-                  alt="Zepav kapak görseli"
-                  onerror="this.style.display='none'"
-                />
+                <div class="app-icon-pair">
+                  <img
+                    class="app-cover"
+                    src="./assets/zepav.demo.512x512.png"
+                    alt="Zepav Demo uygulama ikonu"
+                    title="Zepav Demo"
+                    width="64"
+                    height="64"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.display='none'"
+                  />
+                  <img
+                    class="app-cover"
+                    src="./assets/zepav.pro.512.512.png"
+                    alt="Zepav Pro uygulama ikonu"
+                    title="Zepav Pro"
+                    width="64"
+                    height="64"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='./assets/zepav.pro.512x512.png';}else{this.style.display='none';}"
+                  />
+                </div>
                 <div>
                   <div class="app-title-row">
                     <div class="app-title">Zepav</div>
@@ -567,31 +603,31 @@
                 <div class="media-strip">
                   <figure class="shot-card">
                     <a href="./assets/zepav.demo.kapak.jpeg" target="_blank" rel="noopener">
-                      <img src="./assets/zepav.demo.kapak.jpeg" alt="Zepav Demo Kapak" onerror="this.closest('.shot-card').style.display='none'" />
+                      <img src="./assets/zepav.demo.kapak.jpeg" alt="Zepav Demo Kapak" width="240" height="190" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.shot-card').style.display='none'" />
                       <figcaption class="shot-cap">Demo Kapak</figcaption>
                     </a>
                   </figure>
                   <figure class="shot-card">
                     <a href="./assets/zepav.demo1.jpeg" target="_blank" rel="noopener">
-                      <img src="./assets/zepav.demo1.jpeg" alt="Zepav Demo 1" onerror="this.closest('.shot-card').style.display='none'" />
+                      <img src="./assets/zepav.demo1.jpeg" alt="Zepav Demo 1" width="240" height="190" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.shot-card').style.display='none'" />
                       <figcaption class="shot-cap">Demo 1</figcaption>
                     </a>
                   </figure>
                   <figure class="shot-card">
                     <a href="./assets/zepav.demo2.jpeg" target="_blank" rel="noopener">
-                      <img src="./assets/zepav.demo2.jpeg" alt="Zepav Demo 2" onerror="this.closest('.shot-card').style.display='none'" />
+                      <img src="./assets/zepav.demo2.jpeg" alt="Zepav Demo 2" width="240" height="190" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.shot-card').style.display='none'" />
                       <figcaption class="shot-cap">Demo 2</figcaption>
                     </a>
                   </figure>
                   <figure class="shot-card">
                     <a href="./assets/zepav.demo3.jpeg" target="_blank" rel="noopener">
-                      <img src="./assets/zepav.demo3.jpeg" alt="Zepav Demo 3" onerror="this.closest('.shot-card').style.display='none'" />
+                      <img src="./assets/zepav.demo3.jpeg" alt="Zepav Demo 3" width="240" height="190" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.shot-card').style.display='none'" />
                       <figcaption class="shot-cap">Demo 3</figcaption>
                     </a>
                   </figure>
                   <figure class="shot-card">
                     <a href="./assets/zepav.demo4.jpeg" target="_blank" rel="noopener">
-                      <img src="./assets/zepav.demo4.jpeg" alt="Zepav Demo 4" onerror="this.closest('.shot-card').style.display='none'" />
+                      <img src="./assets/zepav.demo4.jpeg" alt="Zepav Demo 4" width="240" height="190" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.shot-card').style.display='none'" />
                       <figcaption class="shot-cap">Demo 4</figcaption>
                     </a>
                   </figure>
@@ -603,43 +639,43 @@
                 <div class="media-strip">
                   <figure class="shot-card">
                     <a href="./assets/zepav.pro.kapak.jpeg" target="_blank" rel="noopener">
-                      <img src="./assets/zepav.pro.kapak.jpeg" alt="Zepav Pro Kapak" onerror="this.closest('.shot-card').style.display='none'" />
+                      <img src="./assets/zepav.pro.kapak.jpeg" alt="Zepav Pro Kapak" width="240" height="190" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.shot-card').style.display='none'" />
                       <figcaption class="shot-cap">Pro Kapak</figcaption>
                     </a>
                   </figure>
                   <figure class="shot-card">
                     <a href="./assets/zepav.pro1.jpeg" target="_blank" rel="noopener">
-                      <img src="./assets/zepav.pro1.jpeg" alt="Zepav Pro 1" onerror="this.closest('.shot-card').style.display='none'" />
+                      <img src="./assets/zepav.pro1.jpeg" alt="Zepav Pro 1" width="240" height="190" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.shot-card').style.display='none'" />
                       <figcaption class="shot-cap">Pro 1</figcaption>
                     </a>
                   </figure>
                   <figure class="shot-card">
                     <a href="./assets/zepav.pro2.jpeg" target="_blank" rel="noopener">
-                      <img src="./assets/zepav.pro2.jpeg" alt="Zepav Pro 2" onerror="this.closest('.shot-card').style.display='none'" />
+                      <img src="./assets/zepav.pro2.jpeg" alt="Zepav Pro 2" width="240" height="190" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.shot-card').style.display='none'" />
                       <figcaption class="shot-cap">Pro 2</figcaption>
                     </a>
                   </figure>
                   <figure class="shot-card">
                     <a href="./assets/zepav.pro3.jpeg" target="_blank" rel="noopener">
-                      <img src="./assets/zepav.pro3.jpeg" alt="Zepav Pro 3" onerror="this.closest('.shot-card').style.display='none'" />
+                      <img src="./assets/zepav.pro3.jpeg" alt="Zepav Pro 3" width="240" height="190" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.shot-card').style.display='none'" />
                       <figcaption class="shot-cap">Pro 3</figcaption>
                     </a>
                   </figure>
                   <figure class="shot-card">
                     <a href="./assets/zepav.pro4.jpeg" target="_blank" rel="noopener">
-                      <img src="./assets/zepav.pro4.jpeg" alt="Zepav Pro 4" onerror="this.closest('.shot-card').style.display='none'" />
+                      <img src="./assets/zepav.pro4.jpeg" alt="Zepav Pro 4" width="240" height="190" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.shot-card').style.display='none'" />
                       <figcaption class="shot-cap">Pro 4</figcaption>
                     </a>
                   </figure>
                   <figure class="shot-card">
                     <a href="./assets/zepav.pro5.jpeg" target="_blank" rel="noopener">
-                      <img src="./assets/zepav.pro5.jpeg" alt="Zepav Pro 5" onerror="this.closest('.shot-card').style.display='none'" />
+                      <img src="./assets/zepav.pro5.jpeg" alt="Zepav Pro 5" width="240" height="190" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.shot-card').style.display='none'" />
                       <figcaption class="shot-cap">Pro 5</figcaption>
                     </a>
                   </figure>
                   <figure class="shot-card">
                     <a href="./assets/zepav.pro6.jpeg" target="_blank" rel="noopener">
-                      <img src="./assets/zepav.pro6.jpeg" alt="Zepav Pro 6" onerror="this.closest('.shot-card').style.display='none'" />
+                      <img src="./assets/zepav.pro6.jpeg" alt="Zepav Pro 6" width="240" height="190" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.shot-card').style.display='none'" />
                       <figcaption class="shot-cap">Pro 6</figcaption>
                     </a>
                   </figure>
