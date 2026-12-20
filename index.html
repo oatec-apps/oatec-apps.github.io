@@ -18,15 +18,8 @@
       --amber: #f59e0b;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
@@ -39,16 +32,8 @@
       min-height: 100vh;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
     header {
       position: sticky;
@@ -100,9 +85,7 @@
       flex-wrap: wrap;
     }
 
-    .nav-links a:hover {
-      color: var(--text);
-    }
+    .nav-links a:hover { color: var(--text); }
 
     .hero {
       padding: 60px 0 42px;
@@ -154,11 +137,7 @@
       margin-bottom: 24px;
     }
 
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
     .btn {
       display: inline-flex;
@@ -176,16 +155,8 @@
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: rgba(241, 245, 249, 0.28);
-    }
-
-    .btn.primary {
-      background: linear-gradient(135deg, var(--cyan), #38bdf8);
-      color: #041019;
-      border-color: transparent;
-    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(241, 245, 249, 0.28); }
+    .btn.primary { background: linear-gradient(135deg, var(--cyan), #38bdf8); color: #041019; border-color: transparent; }
 
     .hero-panel {
       background: linear-gradient(180deg, rgba(19, 29, 51, 0.92), rgba(14, 21, 37, 0.96));
@@ -206,22 +177,9 @@
       padding: 16px;
     }
 
-    .panel-caption {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .panel-caption strong {
-      display: block;
-      font-size: 15px;
-    }
-
-    .panel-caption span {
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .panel-caption { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .panel-caption strong { display: block; font-size: 15px; }
+    .panel-caption span { font-size: 13px; color: var(--muted); }
 
     .badge-chip {
       font-size: 12.5px;
@@ -233,29 +191,12 @@
       white-space: nowrap;
     }
 
-    section {
-      padding: 36px 0;
-    }
+    section { padding: 36px 0; }
+    .sec-head { margin-bottom: 20px; }
+    .sec-head h2 { font-size: 24px; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); font-size: 14.5px; }
 
-    .sec-head {
-      margin-bottom: 20px;
-    }
-
-    .sec-head h2 {
-      font-size: 24px;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .sec-head p {
-      color: var(--muted);
-      font-size: 14.5px;
-    }
-
-    .app-stack {
-      display: grid;
-      gap: 20px;
-    }
+    .app-stack { display: grid; gap: 20px; }
 
     .app-showcase {
       background: var(--surface);
@@ -280,12 +221,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .app-identity {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      max-width: 68ch;
-    }
+    .app-identity { display: flex; align-items: center; gap: 16px; max-width: 68ch; }
 
     .app-cover {
       width: 76px;
@@ -297,19 +233,18 @@
       flex-shrink: 0;
     }
 
-    .app-title-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 4px;
+    .app-cover.placeholder {
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-style: dashed;
     }
 
-    .app-title {
-      font-size: 22px;
-      font-weight: 800;
-      color: #ffffff;
-    }
+    .app-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+    .app-title { font-size: 22px; font-weight: 800; color: #ffffff; }
 
     .status-pill {
       font-size: 12px;
@@ -327,44 +262,15 @@
       border-color: rgba(245, 158, 11, 0.32);
     }
 
-    .app-desc {
-      color: var(--muted);
-      font-size: 14.5px;
-    }
+    .app-desc { color: var(--muted); font-size: 14.5px; }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-
-    .app-showcase .card {
-      background: rgba(7, 11, 20, 0.55);
-    }
-
-    .card h3 {
-      font-size: 16px;
-      margin-bottom: 8px;
-      color: #ffffff;
-    }
-
-    .card p {
-      font-size: 13.8px;
-      color: var(--muted);
-    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .app-showcase .card { background: rgba(7, 11, 20, 0.55); }
+    .card h3 { font-size: 16px; margin-bottom: 8px; color: #ffffff; }
+    .card p { font-size: 13.8px; color: var(--muted); }
 
     .edition-card {
       background: var(--surface);
@@ -391,30 +297,12 @@
       margin-bottom: 10px;
     }
 
-    .edition-badge.demo {
-      background: rgba(148, 163, 184, 0.16);
-      color: #cbd5e1;
-    }
+    .edition-badge.demo { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+    .edition-badge.pro { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
 
-    .edition-badge.pro {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-    }
-
-    .feature-list {
-      list-style: none;
-      display: grid;
-      gap: 9px;
-      font-size: 14px;
-    }
-
-    .feature-list li {
-      color: var(--muted);
-    }
-
-    .feature-list li strong {
-      color: var(--text);
-    }
+    .feature-list { list-style: none; display: grid; gap: 9px; font-size: 14px; }
+    .feature-list li { color: var(--muted); }
+    .feature-list li strong { color: var(--text); }
 
     .contact-box {
       background: linear-gradient(135deg, rgba(19, 29, 51, 0.95), rgba(14, 21, 37, 0.95));
@@ -428,22 +316,9 @@
       gap: 20px;
     }
 
-    .contact-box h3 {
-      font-size: 20px;
-      margin-bottom: 6px;
-    }
-
-    .contact-box p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .copy-note {
-      font-size: 12.5px;
-      color: var(--emerald);
-      margin-top: 8px;
-      min-height: 18px;
-    }
+    .contact-box h3 { font-size: 20px; margin-bottom: 6px; }
+    .contact-box p { color: var(--muted); font-size: 14px; }
+    .copy-note { font-size: 12.5px; color: var(--emerald); margin-top: 8px; min-height: 18px; }
 
     footer {
       border-top: 1px solid var(--border);
@@ -453,28 +328,14 @@
       font-size: 13.5px;
     }
 
-    footer a:hover {
-      color: var(--text);
-    }
+    footer a:hover { color: var(--text); }
 
     @media (max-width: 860px) {
-      .hero, .grid-3, .grid-2 {
-        grid-template-columns: 1fr;
-      }
-      .hero {
-        padding-top: 40px;
-      }
-      .brand {
-        font-size: 21px;
-      }
-      .brand-mark {
-        width: 42px;
-        height: 42px;
-      }
-      .app-identity {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+      .hero, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .hero { padding-top: 40px; }
+      .brand { font-size: 21px; }
+      .brand-mark { width: 42px; height: 42px; }
+      .app-identity { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -552,12 +413,10 @@
           <article class="app-showcase vimeso">
             <div class="app-header">
               <div class="app-identity">
-                <img
-                  class="app-cover"
-                  src="./assets/vimeso-cover.png"
-                  alt="Vimeso uygulama görseli"
-                  onerror="this.style.display='none'"
-                />
+                <!-- Vimeso görseli şimdilik boş bırakıldı -->
+                <div class="app-cover placeholder" aria-label="Vimeso görseli yakında eklenecek">
+                  YAKINDA
+                </div>
                 <div>
                   <div class="app-title-row">
                     <div class="app-title">Vimeso</div>
