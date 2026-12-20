@@ -252,6 +252,11 @@
       font-size: 14.5px;
     }
 
+    .app-stack {
+      display: grid;
+      gap: 20px;
+    }
+
     .app-showcase {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -259,28 +264,72 @@
       padding: 26px;
     }
 
+    .app-showcase.vimeso {
+      border-color: rgba(34, 211, 238, 0.28);
+      background: linear-gradient(180deg, rgba(19, 29, 51, 0.72), rgba(14, 21, 37, 0.96));
+    }
+
     .app-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       margin-bottom: 20px;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .app-identity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: 68ch;
+    }
+
+    .app-cover {
+      width: 76px;
+      height: 76px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+
+    .app-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
     }
 
     .app-title {
       font-size: 22px;
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 4px;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .status-pill.beta {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.32);
     }
 
     .app-desc {
       color: var(--muted);
       font-size: 14.5px;
-      max-width: 64ch;
     }
 
     .grid-3 {
@@ -357,7 +406,6 @@
       display: grid;
       gap: 9px;
       font-size: 14px;
-      color: var(--text);
     }
 
     .feature-list li {
@@ -423,6 +471,10 @@
         width: 42px;
         height: 42px;
       }
+      .app-identity {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
@@ -444,7 +496,7 @@
       <nav class="nav-links">
         <a href="#uygulamalar">Uygulamalar</a>
         <a href="#demo-pro">Demo ve Pro</a>
-        <a href="./privacy.html">Gizlilik</a>
+        <a href="./privacy-policy.html">Gizlilik</a>
         <a href="#iletisim">İletişim</a>
       </nav>
     </div>
@@ -460,14 +512,13 @@
           </div>
           <h1>Üretilen uygulamalar, <span>özellikler</span> ve sürümler.</h1>
           <p class="hero-sub">
-            <strong>Oatec</strong> tarafından geliştirilen uygulamaları, temel program özelliklerini ve
-            ücretsiz/deneme (<strong>Demo</strong>) ile tam sürüm (<strong>Pro</strong>) arasındaki
-            farkları tek sayfada inceleyebilirsiniz.
+            <strong>Oatec</strong> tarafından geliştirilen mobil uygulamaları, temel özellikleri,
+            uygulama bazlı gizlilik politikalarını ve sürüm yapılarını tek sayfada inceleyebilirsiniz.
           </p>
           <div class="cta-row">
             <a class="btn primary" href="#uygulamalar">Uygulamalara Git</a>
             <a class="btn" href="#demo-pro">Demo ve Pro Farkları</a>
-            <a class="btn" href="./privacy.html">Gizlilik Politikası</a>
+            <a class="btn" href="./privacy-policy.html">Genel Gizlilik Politikası</a>
           </div>
         </div>
 
@@ -484,9 +535,9 @@
           <div class="panel-caption">
             <div>
               <strong>Oatec</strong>
-              <span>Çoklu dil • Modüler yapı • Düzenli sürümler</span>
+              <span>Zepav • Vimeso • Çoklu dil &amp; modüler yapı</span>
             </div>
-            <span class="badge-chip">Uygulamalar</span>
+            <span class="badge-chip">2 Uygulama</span>
           </div>
         </aside>
       </section>
@@ -494,71 +545,126 @@
       <section id="uygulamalar">
         <div class="sec-head">
           <h2>Üretilen Uygulamalar ve Program Özellikleri</h2>
-          <p>Oatec bünyesinde hazırlanan uygulamalar ve öne çıkan kullanım özellikleri.</p>
+          <p>Oatec bünyesinde geliştirilen uygulamalar, görselleri ve uygulama bazlı gizlilik sayfaları.</p>
         </div>
 
-        <div class="app-showcase">
-          <div class="app-header">
-            <div>
-              <div class="app-title">Zepav</div>
-              <p class="app-desc">
-                Farklı kayıt türlerini düzenli yönetmek, arayüz görünümünü özelleştirmek ve
-                yedekleme süreçlerini kontrol etmek için geliştirilmiş uygulama.
-              </p>
+        <div class="app-stack">
+          <article class="app-showcase vimeso">
+            <div class="app-header">
+              <div class="app-identity">
+                <img
+                  class="app-cover"
+                  src="./assets/vimeso-cover.png"
+                  alt="Vimeso uygulama görseli"
+                  onerror="this.style.display='none'"
+                />
+                <div>
+                  <div class="app-title-row">
+                    <div class="app-title">Vimeso</div>
+                    <span class="status-pill beta">Kapalı Test • Android</span>
+                  </div>
+                  <p class="app-desc">
+                    Telefon galerisini hızla temizlemek, benzer fotoğrafları gruplamak ve videoları
+                    cihaz içi sıkıştırarak depolama alanı açmak için geliştirilmiş Android uygulaması.
+                  </p>
+                </div>
+              </div>
+              <div class="cta-row">
+                <a class="btn primary" href="#demo-pro">Sürümleri Karşılaştır</a>
+                <a class="btn" href="./privacy-vimeso.html">Vimeso Gizlilik</a>
+              </div>
             </div>
-            <div class="cta-row">
-              <a class="btn primary" href="#demo-pro">Sürümleri Karşılaştır</a>
-              <a class="btn" href="./privacy.html">Gizlilik Detayları</a>
-            </div>
-          </div>
 
-          <div class="grid-3">
-            <div class="card">
-              <h3>Düzenli Kayıt ve Kategori Yapısı</h3>
-              <p>Farklı veri türlerini ayrı bölümlerde tutma, hızlı arama ve düzenli kullanım akışı.</p>
+            <div class="grid-3">
+              <div class="card">
+                <h3>Hızlı Kaydırma ve Filtreler</h3>
+                <p>Tüm medya, WhatsApp, Telegram, ekran görüntüleri ve aylara göre hızlı temizlik akışı.</p>
+              </div>
+              <div class="card">
+                <h3>Benzer Fotoğraf &amp; Video Studio</h3>
+                <p>Yinelenen çekimleri gruplama, çöp koruması ve yerel video sıkıştırma araçları.</p>
+              </div>
+              <div class="card">
+                <h3>15 Dil ve RTL Desteği</h3>
+                <p>Uygulama içi dil seçici, Arapça RTL yerleşimi, açık/koyu tema ve Pro yükseltme seçeneği.</p>
+              </div>
             </div>
-            <div class="card">
-              <h3>Görünüm ve Dil Seçenekleri</h3>
-              <p>Çoklu dil desteği, farklı ekran görünümleri ve kişisel kullanım tercihlerine uyum.</p>
+          </article>
+
+          <article class="app-showcase">
+            <div class="app-header">
+              <div class="app-identity">
+                <img
+                  class="app-cover"
+                  src="./assets/zepav-cover.png"
+                  alt="Zepav uygulama görseli"
+                  onerror="this.style.display='none'"
+                />
+                <div>
+                  <div class="app-title-row">
+                    <div class="app-title">Zepav</div>
+                    <span class="status-pill">Çevrimdışı Kasa</span>
+                  </div>
+                  <p class="app-desc">
+                    Şifreleri, 2FA/TOTP anahtarlarını, notları ve şifreli evrakları sıfır sunucu ve
+                    reklamsız yapıyla yalnızca cihazınızda tutan güvenlik uygulaması.
+                  </p>
+                </div>
+              </div>
+              <div class="cta-row">
+                <a class="btn primary" href="#demo-pro">Sürümleri Karşılaştır</a>
+                <a class="btn" href="./privacy.html">Zepav Gizlilik</a>
+              </div>
             </div>
-            <div class="card">
-              <h3>Yedekleme ve Sürüm Desteği</h3>
-              <p>Ayrı paket yapısıyla temel kullanım veya genişletilmiş sürüm seçenekleri.</p>
+
+            <div class="grid-3">
+              <div class="card">
+                <h3>Düzenli Kayıt ve Kategori Yapısı</h3>
+                <p>Farklı veri türlerini ayrı bölümlerde tutma, hızlı arama ve düzenli kullanım akışı.</p>
+              </div>
+              <div class="card">
+                <h3>Görünüm ve Dil Seçenekleri</h3>
+                <p>Çoklu dil desteği, farklı ekran görünümleri ve kişisel kullanım tercihlerine uyum.</p>
+              </div>
+              <div class="card">
+                <h3>Yerel Şifreleme ve Yedekleme</h3>
+                <p>Cihaz içi şifreleme, biyometrik kilit ve kullanıcı kontrollü yedekleme akışları.</p>
+              </div>
             </div>
-          </div>
+          </article>
         </div>
       </section>
 
       <section id="demo-pro">
         <div class="sec-head">
           <h2>Demo ve Pro Sürüm Farkları</h2>
-          <p>İki ayrı paket yapısında sunulan kapsam ve kullanım farkları.</p>
+          <p>Uygulama ailelerinde sunulan ücretsiz/deneme ve genişletilmiş sürüm kapsamı.</p>
         </div>
 
         <div class="grid-2">
           <div class="edition-card">
             <div>
-              <span class="edition-badge demo">Demo Sürüm</span>
-              <h3>Temel Deneme Paketi</h3>
+              <span class="edition-badge demo">Ücretsiz / Demo</span>
+              <h3>Temel Kullanım Paketi</h3>
               <ul class="feature-list">
-                <li><strong>Amaç:</strong> Uygulamanın temel arayüzünü ve işleyişini deneme.</li>
-                <li><strong>Kapasite:</strong> Başlangıç/deneme kullanım sınırları dahilinde çalışma.</li>
-                <li><strong>Paket Yapısı:</strong> Ayrı uygulama paketi olarak kurulabilir.</li>
+                <li><strong>Amaç:</strong> Arayüzü, temel tarama/kasa akışını ve günlük kullanımı deneme.</li>
+                <li><strong>Kapasite:</strong> Başlangıç veya kota sınırları dahilinde çalışma; Vimeso'da reklam içerebilir.</li>
+                <li><strong>Gizlilik:</strong> Uygulama sayfasındaki politikaya tabidir.</li>
               </ul>
             </div>
             <div class="cta-row">
-              <a class="btn" href="#iletisim">Demo Hakkında Bilgi Al</a>
+              <a class="btn" href="#iletisim">Bilgi Al</a>
             </div>
           </div>
 
           <div class="edition-card pro">
             <div>
               <span class="edition-badge pro">Pro Sürüm</span>
-              <h3>Tam Sürüm Paketi</h3>
+              <h3>Tam / Genişletilmiş Paket</h3>
               <ul class="feature-list">
-                <li><strong>Amaç:</strong> Tüm program özelliklerine sınırsız/genişletilmiş erişim.</li>
-                <li><strong>Kapasite:</strong> Genişletilmiş kullanım ve tam özellik seti.</li>
-                <li><strong>Paket Yapısı:</strong> Demo ile çakışmayan ayrı Pro paket kimliği.</li>
+                <li><strong>Amaç:</strong> Genişletilmiş özellik seti ve kesintisiz iş akışı.</li>
+                <li><strong>Kapasite:</strong> Vimeso'da Google Play Billing ile Pro yükseltme; Zepav'da ayrı paket yapısı.</li>
+                <li><strong>Destek:</strong> Sürüm güncellemeleri ve doğrudan e-posta desteği.</li>
               </ul>
             </div>
             <div class="cta-row">
@@ -572,7 +678,7 @@
         <div class="contact-box">
           <div>
             <h3>Uygulama Yönlendirme &amp; İletişim</h3>
-            <p>Mağaza bağlantıları, sürüm soruları ve destek talepleri için ulaşabilirsiniz.</p>
+            <p>Mağaza bağlantıları, kapalı test davetleri, gizlilik soruları ve destek için ulaşabilirsiniz.</p>
             <div id="copyStatus" class="copy-note"></div>
           </div>
           <div class="cta-row">
@@ -589,10 +695,12 @@
   <footer>
     <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; width: 100%; gap: 12px;">
       <span>© 2026 Oatec. Tüm hakları saklıdır.</span>
-      <div style="display: flex; gap: 18px;">
+      <div style="display: flex; gap: 18px; flex-wrap: wrap;">
         <a href="#uygulamalar">Uygulamalar</a>
         <a href="#demo-pro">Demo / Pro</a>
-        <a href="./privacy.html">Gizlilik Politikası</a>
+        <a href="./privacy-policy.html">Genel Gizlilik</a>
+        <a href="./privacy.html">Zepav Gizlilik</a>
+        <a href="./privacy-vimeso.html">Vimeso Gizlilik</a>
         <a href="mailto:oatec.apps@proton.me">oatec.apps@proton.me</a>
       </div>
     </div>
