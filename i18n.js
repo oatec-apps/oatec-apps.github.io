@@ -12,7 +12,8 @@
    * with zero 404 console errors. Icons (*.512x512.png) are always shared.
    */
   const LOCALIZED_ASSETS = {
-    tr: []
+    tr: [  tr : [ "vimeso.kapak.tr.jpeg" , "vimeso1.tr.jpeg" ]  
+} ;]
   };
 
   /**
