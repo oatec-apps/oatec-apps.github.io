@@ -12,9 +12,27 @@
    * with zero 404 console errors. Icons (*.512x512.png) are always shared.
    */
   const LOCALIZED_ASSETS = {
-    tr: [  tr : [ "vimeso.kapak.tr.jpeg" , "vimeso1.tr.jpeg" ]  
-} ;]
-  };
+  tr: [
+    "vimeso.kapak.tr.jpeg",
+    "vimeso1.tr.jpeg",
+    "vimeso2.tr.jpeg",
+    "vimeso3.tr.jpeg",
+    "vimeso4.tr.jpeg",
+    "vimeso5.tr.jpeg",
+    "zepav.demo.kapak.tr.jpeg",
+    "zepav.demo1.tr.jpeg",
+    "zepav.demo2.tr.jpeg",
+    "zepav.demo3.tr.jpeg",
+    "zepav.demo4.tr.jpeg",
+    "zepav.pro.kapak.tr.jpeg",
+    "zepav.pro1.tr.jpeg",
+    "zepav.pro2.tr.jpeg",
+    "zepav.pro3.tr.jpeg",
+    "zepav.pro4.tr.jpeg",
+    "zepav.pro5.tr.jpeg",
+    "zepav.pro6.tr.jpeg"
+  ]
+};
 
   /**
    * Complete HTML metadata extracted from every cover and promo screenshot
