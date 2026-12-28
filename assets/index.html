@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="tr" data-title-key="index.title">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oatec — Yazılım ve Mobil Uygulamalar</title>
+  <meta
+    name="description"
+    data-i18n-content="index.metaDesc"
+    content="Oatec tarafından geliştirilen mobil uygulamalar: Vimeso, Zepav (Demo &amp; Pro) ve yakında CrediPage. Çoklu dil açıklamalar ve gizlilik politikaları."
+  />
+  <meta property="og:title" content="Oatec — Software &amp; Mobile Apps" />
+  <meta property="og:description" content="Explore Vimeso, Zepav (Demo &amp; Pro), and upcoming CrediPage by Oatec Apps." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://oatec-apps.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="alternate icon" href="./favicon.ico" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0e1525;
+      --surface-2: #131d33;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(34, 211, 238, 0.34);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.09), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--cyan);
+      color: #041019;
+      font-weight: 700;
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(7, 11, 20, 0.9);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 84px;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn:hover { color: var(--text); }
+
+    .lang-btn[aria-pressed="true"] {
+      background: linear-gradient(135deg, var(--cyan), #38bdf8);
+      color: #041019;
+    }
+
+    .hero {
+      padding: 58px 0 42px;
+      display: grid;
+      grid-template-columns: 1.18fr 0.92fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      margin-bottom: 18px;
+    }
+
+    .pill.amber {
+      margin-bottom: 0;
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 58ch;
+      margin-bottom: 24px;
+    }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: rgba(241, 245, 249, 0.28); }
+    .btn.primary { background: linear-gradient(135deg, var(--cyan), #38bdf8); color: #041019; border-color: transparent; }
+
+    .hero-panel {
+      background: linear-gradient(180deg, rgba(19, 29, 51, 0.92), rgba(14, 21, 37, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .stone-stage {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at 50% 40%, rgba(34, 211, 238, 0.14), rgba(7, 11, 20, 0.88));
+      min-height: 250px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      padding: 16px;
+    }
+
+    .panel-caption { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .panel-caption strong { display: block; font-size: 15px; }
+    .panel-caption span { font-size: 13px; color: var(--muted); }
+
+    .badge-chip {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--cyan);
+      white-space: nowrap;
+      border: 1px solid rgba(34, 211, 238, 0.25);
+    }
+
+    section { padding: 36px 0; }
+    .sec-head { margin-bottom: 20px; }
+    .sec-head h2 { font-size: 24px; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); font-size: 14.5px; }
+
+    .media-note {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      color: #cbd5e1;
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+    }
+
+    .app-stack { display: grid; gap: 22px; }
+
+    .app-showcase {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    .app-showcase.vimeso {
+      border-color: rgba(34, 211, 238, 0.28);
+      background: linear-gradient(180deg, rgba(19, 29, 51, 0.72), rgba(14, 21, 37, 0.96));
+    }
+
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .app-identity { display: flex; align-items: center; gap: 16px; max-width: 68ch; }
+    .app-icon-pair { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .app-cover {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+
+    .app-icon-pair .app-cover { width: 64px; height: 64px; }
+
+    .app-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+    .app-title { font-size: 22px; font-weight: 800; color: #ffffff; }
+    .app-desc { color: var(--muted); font-size: 14.5px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .app-showcase .card { background: rgba(7, 11, 20, 0.55); }
+    .card h3 { font-size: 16px; margin-bottom: 8px; color: #ffffff; }
+    .card p { font-size: 13.8px; color: var(--muted); }
+
+    .media-block {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 18px;
+      content-visibility: auto;
+      contain-intrinsic-size: 360px;
+    }
+
+    .media-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Wide cover banner with translatable HTML copy alongside image */
+    .cover-banner {
+      display: grid;
+      grid-template-columns: minmax(260px, 1.05fr) 1fr;
+      gap: 18px;
+      align-items: center;
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .cover-banner.square {
+      grid-template-columns: 180px 1fr;
+    }
+
+    .cover-trigger {
+      position: relative;
+      display: block;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 0;
+      background: #0b1120;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .cover-trigger:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .cover-trigger img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1280 / 720;
+      object-fit: cover;
+    }
+
+    .cover-trigger.wide-2x1 img { aspect-ratio: 1024 / 500; }
+    .cover-trigger.square img { aspect-ratio: 1 / 1; }
+
+    .cover-copy { display: grid; gap: 8px; }
+    .cover-copy-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cover-copy h4 { font-size: 18px; line-height: 1.25; color: #ffffff; }
+    .cover-sub { font-size: 13px; font-weight: 600; color: var(--cyan); }
+    .cover-desc { font-size: 13.8px; color: var(--muted); }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+    }
+
+    .en-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .en-badge[hidden] { display: none; }
+
+    .media-strip .en-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      backdrop-filter: blur(6px);
+      background: rgba(7, 11, 20, 0.8);
+    }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .meta-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(19, 29, 51, 0.9);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Uncropped 9:16 promo screenshot strip with HTML captions */
+    .media-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+      gap: 12px;
+    }
+
+    .shot-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.72);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .shot-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .shot-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #0b1120;
+      overflow: hidden;
+    }
+
+    .shot-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .shot-cap {
+      padding: 10px 11px 12px;
+      display: grid;
+      gap: 3px;
+      border-top: 1px solid var(--border);
+    }
+
+    .shot-cap strong {
+      font-size: 13px;
+      line-height: 1.3;
+      color: #f8fafc;
+    }
+
+    .shot-cap span {
+      font-size: 11.8px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .edition-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .edition-card.pro {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.06), rgba(14, 21, 37, 0.96));
+    }
+
+    .edition-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .edition-badge.demo { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+    .edition-badge.pro { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+
+    .feature-list { list-style: none; display: grid; gap: 9px; font-size: 14px; }
+    .feature-list li { color: var(--muted); }
+    .feature-list li strong { color: var(--text); }
+
+    .contact-box {
+      background: linear-gradient(135deg, rgba(19, 29, 51, 0.95), rgba(14, 21, 37, 0.95));
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .contact-box h2 { font-size: 20px; margin-bottom: 6px; }
+    .contact-box p { color: var(--muted); font-size: 14px; }
+    .copy-note { font-size: 12.5px; color: var(--emerald); margin-top: 8px; min-height: 18px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 40px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      width: 100%;
+      gap: 12px;
+    }
+
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    footer a:hover { color: var(--text); }
+
+    /* Native modal lightbox dialog */
+    dialog.shot-dialog {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      background: var(--surface);
+      color: var(--text);
+      width: min(980px, calc(100vw - 24px));
+      max-height: calc(100vh - 24px);
+      overflow: auto;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    dialog.shot-dialog::backdrop {
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
+    }
+
+    .dialog-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 1.05fr) 1fr;
+      gap: 22px;
+      padding: 22px;
+      align-items: center;
+    }
+
+    .dialog-media {
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: grid;
+      place-items: center;
+      min-height: 260px;
+    }
+
+    .dialog-media img {
+      display: block;
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .dialog-body { display: grid; gap: 12px; }
+    .dialog-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .dialog-body h2 { font-size: 22px; line-height: 1.25; color: #ffffff; }
+    .dialog-sub { font-size: 14px; font-weight: 600; color: var(--cyan); }
+    .dialog-desc { font-size: 14.5px; color: #cbd5e1; }
+    .dialog-notice {
+      font-size: 12.5px;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+    .dialog-notice.ok {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .dialog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .dialog-nav { display: flex; gap: 8px; }
+    .btn.small { padding: 8px 13px; font-size: 13px; border-radius: 10px; }
+
+    @media (max-width: 860px) {
+      .hero, .grid-3, .grid-2, .cover-banner, .cover-banner.square, .dialog-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 40px; }
+      .brand { font-size: 21px; }
+      .brand-mark { width: 42px; height: 42px; }
+      .app-identity { flex-direction: column; align-items: flex-start; }
+      .media-strip { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+  <script src="./i18n.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden" data-i18n="skip.main">Ana içeriğe geç</a>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+            <ellipse cx="16" cy="24.5" rx="10.5" ry="3.2" fill="#334155"/>
+            <ellipse cx="16" cy="19" rx="8.5" ry="2.8" fill="#0ea5e9"/>
+            <ellipse cx="16" cy="14" rx="6.5" ry="2.4" fill="#10b981"/>
+            <ellipse cx="16" cy="9.5" rx="4.6" ry="2" fill="#f59e0b"/>
+            <ellipse cx="16" cy="5.8" rx="3.1" ry="1.5" fill="#ec4899"/>
+          </svg>
+        </span>
+        <span>Oatec</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links" data-i18n-aria-label="nav.label" aria-label="Ana gezinme">
+          <a href="#uygulamalar" data-i18n="nav.apps">Uygulamalar</a>
+          <a href="#demo-pro" data-i18n="nav.demoPro">Demo ve Pro</a>
+          <a href="./privacy-policy.html" data-i18n="nav.privacy">Gizlilik</a>
+          <a href="#iletisim" data-i18n="nav.contact">İletişim</a>
+        </nav>
+
+        <div class="lang-switch" role="group" data-i18n-aria-label="lang.label" aria-label="Dil seçimi">
+          <button type="button" class="lang-btn" data-lang-btn="tr" aria-pressed="true">TR</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="wrap">
+      <section class="hero">
+        <div>
+          <div class="pill">
+            <span class="dot" aria-hidden="true"></span>
+            <span data-i18n="hero.pill">Oatec Yazılım • Uygulama Vitrini</span>
+          </div>
+          <h1 data-i18n-html="hero.h1">Üretilen uygulamalar, <span>özellikler</span> ve sürümler.</h1>
+          <p class="hero-sub" data-i18n-html="hero.sub">
+            <strong>Oatec</strong> tarafından geliştirilen mobil uygulamaları, temel özellikleri,
+            uygulama bazlı gizlilik politikalarını ve sürüm yapılarını tek sayfada inceleyebilirsiniz.
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="#uygulamalar" data-i18n="hero.ctaApps">Uygulamalara Git</a>
+            <a class="btn" href="#demo-pro" data-i18n="hero.ctaCompare">Demo ve Pro Farkları</a>
+            <a class="btn" href="./privacy-policy.html" data-i18n="hero.ctaPrivacy">Genel Gizlilik Politikası</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" data-i18n-aria-label="hero.panelAria" aria-label="Oatec kimlik vitrini">
+          <div class="stone-stage" aria-hidden="true">
+            <svg width="210" height="210" viewBox="0 0 240 240" fill="none">
+              <ellipse cx="120" cy="186" rx="74" ry="22" fill="#293548"/>
+              <ellipse cx="120" cy="154" rx="60" ry="19" fill="#0e7490"/>
+              <ellipse cx="120" cy="124" rx="48" ry="16" fill="#059669"/>
+              <ellipse cx="120" cy="96" rx="36" ry="13" fill="#d97706"/>
+              <ellipse cx="120" cy="70" rx="25" ry="10" fill="#db2777"/>
+            </svg>
+          </div>
+          <div class="panel-caption">
+            <div>
+              <strong>Oatec</strong>
+              <span data-i18n="hero.panelSub">Zepav • Vimeso • CrediPage • Çoklu dil &amp; modüler yapı</span>
+            </div>
+            <span class="badge-chip" data-i18n="hero.appCount">2 Yayında • 1 Yakında</span>
+          </div>
+        </aside>
+      </section>
+
+      <section id="uygulamalar">
+        <div class="sec-head">
+          <h2 data-i18n="apps.heading">Üretilen Uygulamalar ve Program Özellikleri</h2>
+          <p data-i18n="apps.sub">Oatec bünyesinde geliştirilen uygulamalar, HTML açıklamalı görseller ve uygulama bazlı gizlilik sayfaları.</p>
+          <p class="media-note" data-i18n="apps.mediaNote">
+            Uygulama ekran görüntüleri şu an İngilizce hazırlanmıştır. Her görselin başlığı ve özeti doğrudan HTML olarak yerelleştirildiği için tarayıcı çevirisiyle tüm dillerde okunabilir.
+          </p>
+        </div>
+
+        <div class="app-stack">
+          <!-- CrediPage -->
+          <article class="app-showcase credipage">
+            <div class="app-header">
+              <div class="app-identity">
+                <img
+                  class="app-cover"
+                  src="./assets/credipage.512x512.png"
+                  alt="CrediPage uygulama ikonu"
+                  data-i18n-alt="credipage.iconAlt"
+                  width="72"
+                  height="72"
+                  decoding="async"
+                  onerror="this.style.display='none'"
+                />
+                <div>
+                  <div class="app-title-row">
+                    <h3 class="app-title">CrediPage</h3>
+                    <span class="pill amber" data-i18n="credipage.status">Yakında</span>
+                  </div>
+                  <p class="app-desc" data-i18n="credipage.desc">
+                    Geliştirme aşamasında olan akıllı belge, fiş ve veresiye/hesap takip uygulaması.
+                    Yerel depolama öncelikli, hızlı ve güvenli mobil deneyim için hazırlanıyor.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="card">
+                <h3 data-i18n="credipage.f1.title">Fiş &amp; Belge Tarama</h3>
+                <p data-i18n="credipage.f1.desc">Barkod/QR okuma, cihaz içi metin tanıma (ML Kit) ve PDF oluşturma desteği.</p>
+              </div>
+              <div class="card">
+                <h3 data-i18n="credipage.f2.title">Hızlı Giriş ve Takip</h3>
+                <p data-i18n="credipage.f2.desc">Sesli not girişi, yerel hatırlatma bildirimleri ve düzenli kayıt yönetimi.</p>
+              </div>
+              <div class="card">
+                <h3 data-i18n="credipage.f3.title">Güvenli Yerel Yapı</h3>
+                <p data-i18n="credipage.f3.desc">Yerel SQLite veritabanı, biyometrik kilit ve güvenli depolama altyapısı.</p>
+              </div>
+            </div>
+
+            <div class="media-block">
+              <div>
+                <div class="media-label" data-i18n="credipage.mediaLabel">CrediPage Kapak Görseli (Yakında)</div>
+                <div class="cover-banner square" data-shot-card>
+                  <button type="button" class="cover-trigger square" data-open-shot="credipage.kapak.jpeg" aria-label="CrediPage — büyüt ve açıklamayı incele">
+                    <img src="./assets/credipage.kapak.jpeg" data-asset-file="credipage.kapak.jpeg" alt="CrediPage" width="512" height="512" loading="lazy" decoding="async" />
+                  </button>
+                  <div class="cover-copy">
+                    <div class="cover-copy-top">
+                      <span class="meta-badge" data-shot-badge>Yakında</span>
+                      <span class="en-badge" data-en-badge hidden data-i18n="shot.enBadge">EN görsel</span>
+                    </div>
+                    <h4 data-shot-title>CrediPage</h4>
+                    <div class="cover-sub" data-shot-subtitle>Belge, Fiş ve Hesap Takip Uygulaması</div>
+                    <p class="cover-desc" data-shot-desc>Metin içermeyen uygulama kapak görseli. Geliştirme aşamasındadır.</p>
+                    <div class="pill-row" data-shot-pills></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Vimeso -->
+          <article class="app-showcase vimeso">
+            <div class="app-header">
+              <div class="app-identity">
+                <img
+                  class="app-cover"
+                  src="./assets/vimeso.512x512.png"
+                  alt="Vimeso uygulama ikonu"
+                  data-i18n-alt="vimeso.iconAlt"
+                  width="72"
+                  height="72"
+                  decoding="async"
+                  onerror="this.style.display='none'"
+                />
+                <div>
+                  <div class="app-title-row">
+                    <h3 class="app-title">Vimeso</h3>
+                  </div>
+                  <p class="app-desc" data-i18n="vimeso.desc">
+                    Telefon galerisini hızla temizlemek, benzer fotoğrafları gruplamak ve videoları
+                    cihaz içi sıkıştırarak depolama alanı açmak için geliştirilmiş Android uygulaması.
+                  </p>
+                </div>
+              </div>
+              <div class="cta-row">
+                <a class="btn primary" href="#demo-pro" data-i18n="vimeso.ctaCompare">Sürümleri Karşılaştır</a>
+                <a class="btn" href="./privacy-vimeso.html" data-i18n="vimeso.ctaPrivacy">Vimeso Gizlilik</a>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="card">
+                <h3 data-i18n="vimeso.f1.title">Hızlı Kaydırma ve Filtreler</h3>
+                <p data-i18n="vimeso.f1.desc">Tüm medya, WhatsApp, Telegram, ekran görüntüleri ve aylara göre hızlı temizlik akışı.</p>
+              </div>
+              <div class="card">
+                <h3 data-i18n="vimeso.f2.title">Benzer Fotoğraf &amp; Video Studio</h3>
+                <p data-i18n="vimeso.f2.desc">Yinelenen çekimleri gruplama, çöp koruması ve yerel video sıkıştırma araçları.</p>
+              </div>
+              <div class="card">
+                <h3 data-i18n="vimeso.f3.title">15 Dil ve RTL Desteği</h3>
+                <p data-i18n="vimeso.f3.desc">Uygulama içi dil seçici, Arapça RTL yerleşimi, açık/koyu tema ve Pro yükseltme seçeneği.</p>
+              </div>
+            </div>
+
+            <div class="media-block">
+              <div>
+                <div class="media-label" data-i18n="vimeso.mediaLabel">Vimeso Kapak ve Tanıtım Görselleri</div>
+
+                <div class="cover-banner" data-shot-card>
+                  <button type="button" class="cover-trigger" data-open-shot="vimeso.kapak.jpeg" aria-label="Vimeso Kapak — büyüt">
+                    <img src="./assets/vimeso.kapak.jpeg" data-asset-file="vimeso.kapak.jpeg" alt="Vimeso Kapak" width="1280" height="720" loading="lazy" decoding="async" />
+                  </button>
+                  <div class="cover-copy">
+                    <div class="cover-copy-top">
+                      <span class="meta-badge" data-shot-badge>Kapak • Vimeso</span>
+                      <span class="en-badge" data-en-badge data-i18n="shot.enBadge">EN görsel</span>
+                    </div>
+                    <h4 data-shot-title>Akıllı Galeri Temizleyici &amp; Video Sıkıştırıcı</h4>
+                    <div class="cover-sub" data-shot-subtitle>Telefon Depolama Alanını Aç • Benzer Fotoğrafları Kaldır • Videoları Cihazda Sıkıştır</div>
+                    <p class="cover-desc" data-shot-desc>Hızlı galeri kaydırma, toplu benzer fotoğraf temizliği ve Video Studio ile telefon galerisini saniyeler içinde temizleyip gigabaytlarca alan kazanın.</p>
+                    <div class="pill-row" data-shot-pills></div>
+                  </div>
+                </div>
+
+                <div class="media-strip">
+                  <figure class="shot-card" data-shot-card>
+                    <button type="button" class="shot-btn" data-open-shot="vimeso1.jpeg">
+                      <div class="shot-media">
+                        <img src="./assets/vimeso1.jpeg" data-asset-file="vimeso1.jpeg" alt="Vimeso 1" width="720" height="1280" loading="lazy" decoding="async" fetchpriority="low" />
+                        <span class="en-badge" data-en-badge data-i18n="shot.enBadge">EN görsel</span>
+                      </div>
+                      <figcaption class="shot-cap">
+                        <strong data-shot-title>Galeriyi Temizle &amp; Alan Aç</strong>
+                        <span data-shot-subtitle>Hızlı Depolama Analizi</span>
+                      </figcaption>
+                    </button>
+                  </figure>
+                  <figure class="shot-card" data-shot-card>
+                    <button type="button" class="shot-btn" data-open-shot="vimeso2.jpeg">
+                      <div class="shot-media">
+                        <img src="./assets/vimeso2.jpeg" data-asset-file="vimeso2.jpeg" alt="Vimeso 2" width="720" height="1280" loading="lazy" decoding="async" fetchpriority="low" />
+                        <span class="en-badge" data-en-badge data-i18n="shot.enBadge">EN görsel</span>
+                      </div>
+                      <figcaption class="shot-cap">
+                        <strong data-shot-title>Akıllı Benzer Fotoğraf Temizliği</strong>
+                        <span data-shot-subtitle>Yinelenen Çekimleri Topluca Sil</span>
+                      </figcaption>
+                    </button>
+                  </figure>
+                  <figure class="shot-card" data-shot-card>
+                    <button type="button" class="shot-btn" data-open-shot="vimeso3.jpeg">
+                      <div class="shot-media">
+                        <img src="./assets/vimeso3.jpeg" data-asset-file="vimeso3.jpeg" alt="Vimeso 3" width="720" height="1280" loading="lazy" decoding="async" fetchpriority="low" />
+                        <span class="en-badge" data-en-badge data-i18n="shot.enBadge">EN görsel</span>
+                      </div>
+                      <figcaption class="shot-cap">
+                        <strong data-shot-title>Büyük Videoları Sıkıştır &amp; Yer Kazan</strong>
+                        <span data-shot-subtitle>4K ve HD Videoları Küçült</span>
+                      </figcaption>
+                    </button>
+                  </figure>
+                  <figure class="shot-card" data-shot-card>
+                    <button type="button" class="shot-btn" data-open-shot="vimeso4.jpeg">
+                      <div class="shot-media">
+                        <img src="./assets/vimeso4.jpeg" data-asset-file="vimeso4.jpeg" alt="Vimeso 4" width="720" height="1280" loading="lazy" decoding="async" fetchpriority="low" />
+                        <span class="en-badge" data-en-badge data-i18n="shot.enBadge">EN görsel</span>
+                      </div>
+                      <figcaption class="shot-cap">
+                        <strong data-shot-title>Saniyeler İçinde Kaydırarak Temizle</strong>
+                        <span data-shot-subtitle>Hızlı ve Zahmetsiz Sıralama</span>
+                      </figcaption>
+                    </button>
+                  </figure>
+                  <figure class="shot-card" data-shot-card>
+                    <button type="button" class="shot-btn" data-open-shot="vimeso5.jpeg">
+                      <div class="shot-media">
+                        <img src="./assets/vimeso5.jpeg" data-asset-file="vimeso5.jpeg" alt="Vimeso 5" width="720" height="1280" loading="lazy" decoding="async" fetchpriority="low" />
+                        <span class="en-badge" data-en-badge data-i18n="shot.enBadge">EN görsel</span>
+                      </div>
+                      <figcaption class="shot-cap">
+                        <strong data-shot-title>Hepsi Bir Arada Galeri Temizleyici</strong>
+                        <span data-shot-subtitle>%100 Çevrimdışı &amp; 15+ Dil</span>
+                      </figcaption>
+                    </button>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Zepav -->
+          <article class="app-showcase">
+            <div class="app-header">
+              <div class="app-identity">
+                <div class="app-icon-pair">
+                  <img
+                    class="app-cover"
+                    src="./assets/zepav.demo.512x512.png"
+                    alt="Zepav Demo uygulama ikonu"
+                    data-i18n-alt="zepav.demoIconAlt"
+                    title="Zepav Demo"
+                    width="64"
+                    height="64"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.display='none'"
+                  />
+                  <img
+                    class="app-cover"
+                    src="./assets/zepav.pro.512x512.png"
+                    alt="Zepav Pro uygulama ikonu"
+                    data-i18n-alt="zepav.proIconAlt"
+                    title="Zepav Pro"
+                    width="64"
+                    height="64"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.display='none'"
+                  />
+                </div>
+                <div>
+                  <div class="app-title-row">
+                    <h3 class="app-title">Zepav</h3>
+                  </div>
+                  <p class="app-desc" data-i18n="zepav.desc">
+                    Şifreleri, 2FA/TOTP anahtarlarını, notları ve şifreli evrakları sıfır sunucu ve
+                    reklamsız yapıyla yalnızca cihazınızda tutan güvenlik uygulaması.
+                  </p>
+                </div>
+              </div>
+              <div class="cta-row">
+                <a class="btn primary" href="#demo-pro" data-i18n="zepav.ctaCompare">Sürümleri Karşılaştır</a>
+                <a class="btn" href="./privacy.html" data-i18n="zepav.ctaPrivacy">Zepav Gizlilik</a>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="card">
+                <h3 data-i18n="zepav.f1.title">Düzenli Kayıt ve Kategori Yapısı</h3>
+                <p data-i18n="zepav.f1.desc">Farklı veri türlerini ayrı bölümlerde tutma, hızlı arama ve düzenli kullanım akışı.</p>
+              </div>
+              <div class="card">
+                <h3 data-i18n="zepav.f2.title">Görünüm ve Dil Seçenekleri</h3>
+                <p data-i18n="zepav.f2.desc">Çoklu dil desteği, farklı ekran görünümleri ve kişisel kullanım tercihlerine uyum.</p>
+              </div>
+              <div class="card">
+                <h3 data-i18n="zepav.f3.title">Yerel Şifreleme ve Yedekleme</h3>
+                <p data-i18n="zepav.f3.desc">Cihaz içi şifreleme, biyometrik kilit ve kullanıcı kontrollü yedekleme akışları.</p>
+              </div>
+            </div>
+
+            <div class="media-block">
+              <!-- Zepav Demo -->
+              <div>
+                <div class="media-label" data-i18n="zepav.demoMediaLabel">Zepav Demo Kapak ve Tanıtım Görselleri</div>
+
+                <div class="cover-banner" data-shot-card>
+                  <button type="button" class="cover-trigger wide-2x1" data-open-shot="zepav.demo.kapak.jpeg" aria-label="Zepav Demo Kapak — büyüt">
+                    <img src="./assets/zepav.demo.kapak.jpeg" data-asset-file="zepav.demo.kapak.jpeg" alt="Zepav Demo Kapak" width="1024" height="500" loading="lazy" decoding="async" />
+                  </button>
+                  <div class="cover-copy">
+                    <div class="cover-copy-top">
+                      <span class="meta-badge" data-shot-badge>Kapak • Zepav Demo</span>
+                      <span class="en-badge" data-en-badge data-i18n="shot.enBadge">EN görsel</span>
+                    </div>
+                    <h4 data-shot-title>Zepav Demo — Çevrimdışı Güvenlik Kasası</h4>
+                    <div class="cover-sub" data-shot-subtitle>Sıfır Ağ İzni • %100 Yerel AES-256 Şifreleme</div>
+                    <p class="cover-desc" data-shot-desc>Ücretsiz deneme sürümü: karıştırılmış Ana PIN, gizli uygulama kamuflajı ve yerel şifreli .zpv yedekleme.</p>
+                    <div class="pill-row" data-shot-pills></div>
+                  </div>
+                </div>
+
+                <div class="media-strip">
+                  <figure class="shot-card" data-shot-card>
+                    <button type="button" class="shot-btn" data-open-shot="zepav.demo1.jpeg">
+                      <div class="shot-media">
+                        <img src="./assets/zepav.demo1.jpeg" data-asset-file="zepav.demo1.jpeg" alt="Zepav Demo 1" width="720" height="1280" loading="lazy" decoding="async" fetchpriority="low" />
+                        <span class="en-badge" data-en-badge data-i18n="shot.enBadge">EN görsel</span>
+                      </div>
+                      <figcaption class="shot-cap">
+                        <strong data-shot-title>6 Haneli Ana PIN &amp; Biyometri</strong>
+                        <span data-shot-subtitle>Bulut Yok, Sızıntı Yok</span>
+                      </figcaption>
+                    </button>
+                  </figure>
+                  <figure class="shot-card" data-shot-card>
+                    <button type="button" class="shot-btn" data-open-shot="zepav.demo2.jpeg">
+                      <div class="shot-media">
+                        <img src="./assets/zepav.demo2.jpeg" data-asset-file="zepav.demo2.jpeg" alt="Zepav Demo 2" width="720" height="1280" loading="lazy" decoding="async" fetchpriority="low" />
+                        <span class="en-badge" data-en-badge data-i18n="shot.enBadge">EN görsel</span>
+                      </div>
+                      <figcaption class="shot-cap">
+                        <strong data-shot-title>Şifreli Çevrimdışı Kasa</strong>
+                        <span data-shot-subtitle>Tüm Girişler &amp; Şifreler Güvende</span>
+                      </figcaption>
+                    </button>
+                  </figure>
+                  <figure class="shot-card" data-shot-card>
+                    <button type="button" class="shot-btn" data-open-shot="zepav.demo3.jpeg">
+                      <div class="shot-media">
+                        <img src="./assets/zepav.demo3.jpeg" data-asset-file="zepav.demo3.jpeg" alt="Zepav Demo 3" width="720" height="1280" loading="lazy" decoding="async" fetchpriority="low" />
+                        <span class="en-badge" data-en-badge data-i18n="shot.enBadge">EN görsel</span>
+                      </div>
+                      <figcaption class="shot-cap">
+                        <strong data-shot-title>Gizli Uygulama Kamuflajı</strong>
+                        <span data-shot-subtitle>Meraklı Gözlerden Gizleyin</span>
+                      </figcaption>
+                    </button>
+                  </figure>
+                  <figure class="shot-card" data-shot-card>
+                    <button type="button" class="shot-btn" data-open-shot="zepav.demo4.jpeg">
+                      <div class="shot-media">
+                        <img src="./assets/zepav.demo4.jpeg" data-asset-file="zepav.demo4.jpeg" alt="Zepav Demo 4" width="720" height="1280" loading="lazy" decoding="async" fetchpriority="low" />
+                        <span class="en-badge" data-en-badge data-i18n="shot.enBadge">EN görsel</span>
+                      </div>
+                      <figcaption class="shot-cap">
+                        <strong data-shot-title>Yem Kasa, Yerel Yedek &amp; Pro</strong>
+                        <span data-shot-subtitle>Makul İnkâr &amp; Güvenli Geçiş</span>
+                      </figcaption>
+                    </button>
+                  </figure>
+                </div>
+              </div>
+
+              <!-- Zepav Pro -->
+              <div>
+                <div class="media-label" data-i18n="zepav.proMediaLabel">Zepav Pro Kapak ve Tanıtım Görselleri</div>
+
+                <div class="cover-banner" data-shot-card>
+                  <button type="button" class="cover-trigger wide-2x1" data-open-shot="zepav.pro.kapak.jpeg" aria-label="Zepav Pro Kapak — büyüt">
+                    <img src="./assets/zepav.pro.kapak.jpeg" data-asset-file="zepav.pro.kapak.jpeg" alt="Zepav Pro Kapak" width="1024" height="500" loading="lazy" decoding="async" />
+                  </button>
+                  <div class="cover-copy">
+                    <div class="cover-copy-top">
+                      <span class="meta-badge" data-shot-badge>Kapak • Zepav Pro</span>
+                      <span class="en-badge" data-en-badge data-i18n="shot.enBadge">EN görsel</span>
+                    </div>
+                    <h4 data-shot-title>Zepav Pro — Çevrimdışı Güvenlik Kasası</h4>
+                    <div class="cover-sub" data-shot-subtitle>Sıfır Bulut • Sıfır Ağ • AES-256-GCM Şifreleme</div>
+                    <p class="cover-desc" data-shot-desc>Genişletilmiş tam paket: şifreler, banka kartları, şifreli evraklar, Bilişsel Mühür ve yerel .zpv yedekleme.</p>
+                    <div class="pill-row" data-shot-pills></div>
+                  </div>
+                </div>
+
+                <div class="media-strip">
+                  <figure class="shot-card" data-shot-card>
+                    <button type="button" class="shot-btn" data-open-shot="zepav.pro1.jpeg">
+                      <div class="shot-media">
+                        <img src="./assets/zepav.pro1.jpeg" data-asset-file="zepav.pro1.jpeg" alt="Zepav Pro 1" width="720" height="1280" loading="lazy" decoding="async" fetchpriority="low" />
+                        <span class="en-badge" data-en-badge data-i18n="shot.enBadge">EN görsel</span>
+                      </div>
+                      <figcaption class="shot-cap">
+                        <strong data-shot-title>6 Haneli Ana PIN &amp; Biyometri</strong>
+                        <span data-shot-subtitle>Bulut Yok, Sızıntı Yok</span>
+                      </figcaption>
+                    </button>
+                  </figure>
+                  <figure class="shot-card" data-shot-card>
+                    <button type="button" class="shot-btn" data-open-shot="zepav.pro2.jpeg">
+                      <div class="shot-media">
+                        <img src="./assets/zepav.pro2.jpeg" data-asset-file="zepav.pro2.jpeg" alt="Zepav Pro 2" width="720" height="1280" loading="lazy" decoding="async" fetchpriority="low" />
+                        <span class="en-badge" data-en-badge data-i18n="shot.enBadge">EN görsel</span>
+                      </div>
+                      <figcaption class="shot-cap">
+                        <strong data-shot-title>Şifreli Kasa &amp; Yerel CSV İçe Aktarım</strong>
+                        <span data-shot-subtitle>Tüm Şifreler &amp; Kartlar Güvende</span>
+                      </figcaption>
+                    </button>
+                  </figure>
+                  <figure class="shot-card" data-shot-card>
+                    <button type="button" class="shot-btn" data-open-shot="zepav.pro3.jpeg">
+                      <div class="shot-media">
+                        <img src="./assets/zepav.pro3.jpeg" data-asset-file="zepav.pro3.jpeg" alt="Zepav Pro 3" width="720" height="1280" loading="lazy" decoding="async" fetchpriority="low" />
+                        <span class="en-badge" data-en-badge data-i18n="shot.enBadge">EN görsel</span>
+                      </div>
+                      <figcaption class="shot-cap">
+                        <strong data-shot-title>Bilişsel 2. Faktör (Mental Seal)</strong>
+                        <span data-shot-subtitle>PIN Bilinse Bile Koruma</span>
+                      </figcaption>
+                    </button>
+                  </figure>
+                  <figure class="shot-card" data-shot-card>
+                    <button type="button" class="shot-btn" data-open-shot="zepav.pro4.jpeg">
+                      <div class="shot-media">
+                        <img src="./assets/zepav.pro4.jpeg" data-asset-file="zepav.pro4.jpeg" alt="Zepav Pro 4" width="720" height="1280" loading="lazy" decoding="async" fetchpriority="low" />
+                        <span class="en-badge" data-en-badge data-i18n="shot.enBadge">EN görsel</span>
+                      </div>
+                      <figcaption class="shot-cap">
+                        <strong data-shot-title>Yem Kasa &amp; Otomatik Yerel Yedek</strong>
+                        <span data-shot-subtitle>Baskı Altında Makul İnkâr</span>
+                      </figcaption>
+                    </button>
+                  </figure>
+                  <figure class="shot-card" data-shot-card>
+                    <button type="button" class="shot-btn" data-open-shot="zepav.pro5.jpeg">
+                      <div class="shot-media">
+                        <img src="./assets/zepav.pro5.jpeg" data-asset-file="zepav.pro5.jpeg" alt="Zepav Pro 5" width="720" height="1280" loading="lazy" decoding="async" fetchpriority="low" />
+                        <span class="en-badge" data-en-badge data-i18n="shot.enBadge">EN görsel</span>
+                      </div>
+                      <figcaption class="shot-cap">
+                        <strong data-shot-title>10+ Gizli Kamuflaj Kapağı</strong>
+                        <span data-shot-subtitle>Kasanızı Tamamen Gizleyin</span>
+                      </figcaption>
+                    </button>
+                  </figure>
+                  <figure class="shot-card" data-shot-card>
+                    <button type="button" class="shot-btn" data-open-shot="zepav.pro6.jpeg">
+                      <div class="shot-media">
+                        <img src="./assets/zepav.pro6.jpeg" data-asset-file="zepav.pro6.jpeg" alt="Zepav Pro 6" width="720" height="1280" loading="lazy" decoding="async" fetchpriority="low" />
+                        <span class="en-badge" data-en-badge data-i18n="shot.enBadge">EN görsel</span>
+                      </div>
+                      <figcaption class="shot-cap">
+                        <strong data-shot-title>Şifreli Belge &amp; Fotoğraf Kasası</strong>
+                        <span data-shot-subtitle>Galeride Sıfır İz, Tam Gizlilik</span>
+                      </figcaption>
+                    </button>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="demo-pro">
+        <div class="sec-head">
+          <h2 data-i18n="compare.heading">Demo ve Pro Sürüm Farkları</h2>
+          <p data-i18n="compare.sub">Uygulama ailelerinde sunulan ücretsiz/deneme ve genişletilmiş sürüm kapsamı.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="edition-card">
+            <div>
+              <span class="edition-badge demo" data-i18n="compare.demoBadge">Ücretsiz / Demo</span>
+              <h3 data-i18n="compare.demoTitle">Temel Kullanım Paketi</h3>
+              <ul class="feature-list">
+                <li data-i18n-html="compare.demoL1"><strong>Amaç:</strong> Arayüzü, temel tarama/kasa akışını ve günlük kullanımı deneme.</li>
+                <li data-i18n-html="compare.demoL2"><strong>Kapasite:</strong> Başlangıç veya kota sınırları dahilinde çalışma; Vimeso'da reklam içerebilir.</li>
+                <li data-i18n-html="compare.demoL3"><strong>Gizlilik:</strong> Uygulama sayfasındaki politikaya tabidir.</li>
+              </ul>
+            </div>
+            <div class="cta-row">
+              <a class="btn" href="#iletisim" data-i18n="compare.demoCta">Bilgi Al</a>
+            </div>
+          </div>
+
+          <div class="edition-card pro">
+            <div>
+              <span class="edition-badge pro" data-i18n="compare.proBadge">Pro Sürüm</span>
+              <h3 data-i18n="compare.proTitle">Tam / Genişletilmiş Paket</h3>
+              <ul class="feature-list">
+                <li data-i18n-html="compare.proL1"><strong>Amaç:</strong> Genişletilmiş özellik seti ve kesintisiz iş akışı.</li>
+                <li data-i18n-html="compare.proL2"><strong>Kapasite:</strong> Vimeso'da Google Play Billing ile Pro yükseltme; Zepav'da ayrı paket yapısı.</li>
+                <li data-i18n-html="compare.proL3"><strong>Destek:</strong> Sürüm güncellemeleri ve doğrudan e-posta desteği.</li>
+              </ul>
+            </div>
+            <div class="cta-row">
+              <a class="btn primary" href="#iletisim" data-i18n="compare.proCta">Pro Sürüm Bilgisi</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="iletisim">
+        <div class="contact-box">
+          <div>
+            <h2 data-i18n="contact.title">Uygulama Yönlendirme &amp; İletişim</h2>
+            <p data-i18n="contact.sub">Mağaza bağlantıları, sürüm soruları, gizlilik detayları ve destek için ulaşabilirsiniz.</p>
+            <div id="copyStatus" class="copy-note" aria-live="polite"></div>
+          </div>
+          <div class="cta-row">
+            <button class="btn primary" type="button" onclick="copyEmail()" data-i18n="contact.copyBtn">
+              oatec.apps@proton.me Kopyala
+            </button>
+            <a class="btn" href="mailto:oatec.apps@proton.me" data-i18n="contact.mailBtn">E-Posta Gönder</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span data-i18n="footer.rights">© 2026 Hatice Altınsoy / Oatec Apps. Tüm hakları saklıdır.</span>
+      <div class="footer-links">
+        <a href="#uygulamalar" data-i18n="nav.apps">Uygulamalar</a>
+        <a href="#demo-pro" data-i18n="nav.demoPro">Demo / Pro</a>
+        <a href="./privacy-policy.html" data-i18n="nav.generalPrivacy">Genel Gizlilik</a>
+        <a href="./privacy.html" data-i18n="footer.zepavPrivacy">Zepav Gizlilik</a>
+        <a href="./privacy-vimeso.html" data-i18n="footer.vimesoPrivacy">Vimeso Gizlilik</a>
+        <a href="mailto:oatec.apps@proton.me">oatec.apps@proton.me</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible native dialog lightbox with translatable HTML details -->
+  <dialog id="shotDialog" class="shot-dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-grid">
+      <div class="dialog-media">
+        <img id="dialogImg" src="" alt="" />
+      </div>
+      <div class="dialog-body">
+        <div class="dialog-header">
+          <span class="meta-badge" id="dialogBadge"></span>
+          <button type="button" class="btn small" id="dialogClose" data-i18n="dialog.close">Kapat</button>
+        </div>
+        <h2 id="dialogTitle"></h2>
+        <div class="dialog-sub" id="dialogSub"></div>
+        <p class="dialog-desc" id="dialogDesc"></p>
+        <div class="pill-row" id="dialogPills"></div>
+        <p class="dialog-notice" id="dialogNotice"></p>
+        <div class="dialog-actions">
+          <div class="dialog-nav">
+            <button type="button" class="btn small" id="dialogPrev" data-i18n="dialog.prev">Önceki</button>
+            <button type="button" class="btn small" id="dialogNext" data-i18n="dialog.next">Sonraki</button>
+          </div>
+          <a id="dialogRaw" class="btn small" href="#" target="_blank" rel="noopener" data-i18n="dialog.openRaw">Tam Boyut Görseli Aç</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    function copyEmail() {
+      const email = "oatec.apps@proton.me";
+      const statusEl = document.getElementById("copyStatus");
+      const i18n = window.OatecI18n;
+      const copiedPrefix = i18n ? i18n.t("contact.copied") : "E-posta adresi panoya kopyalandı: ";
+      const fallbackPrefix = i18n ? i18n.t("contact.fallback") : "Adres: ";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () {
+          statusEl.textContent = copiedPrefix + email;
+        }).catch(function () {
+          statusEl.textContent = fallbackPrefix + email;
+        });
+      } else {
+        statusEl.textContent = fallbackPrefix + email;
+      }
+    }
+
+    (function () {
+      const dialog = document.getElementById("shotDialog");
+      const dialogImg = document.getElementById("dialogImg");
+      const dialogBadge = document.getElementById("dialogBadge");
+      const dialogTitle = document.getElementById("dialogTitle");
+      const dialogSub = document.getElementById("dialogSub");
+      const dialogDesc = document.getElementById("dialogDesc");
+      const dialogPills = document.getElementById("dialogPills");
+      const dialogNotice = document.getElementById("dialogNotice");
+      const dialogRaw = document.getElementById("dialogRaw");
+      const closeBtn = document.getElementById("dialogClose");
+      const prevBtn = document.getElementById("dialogPrev");
+      const nextBtn = document.getElementById("dialogNext");
+
+      const triggers = Array.from(document.querySelectorAll("[data-open-shot]"));
+      const shotOrder = triggers.map(function (el) { return el.getAttribute("data-open-shot"); });
+      let currentIndex = -1;
+      let lastTrigger = null;
+
+      function renderDialog(file) {
+        const i18n = window.OatecI18n;
+        if (!i18n || !file) return;
+        const meta = i18n.getMeta(file);
+        const asset = i18n.resolveAsset(file, i18n.getLang());
+
+        dialogImg.setAttribute("src", asset.src);
+        dialogImg.setAttribute("alt", meta ? meta.title + " — " + meta.subtitle : file);
+        dialogRaw.setAttribute("href", asset.src);
+
+        if (meta) {
+          dialogBadge.textContent = meta.badge;
+          dialogTitle.textContent = meta.title;
+          dialogSub.textContent = meta.subtitle;
+          dialogDesc.textContent = meta.desc;
+          dialogPills.textContent = "";
+          meta.pills.forEach(function (label) {
+            const span = document.createElement("span");
+            span.className = "meta-pill";
+            span.textContent = label;
+            dialogPills.appendChild(span);
+          });
+        }
+
+        if (asset.isShared) {
+          dialogNotice.textContent = i18n.t("shot.sharedNotice");
+          dialogNotice.className = "dialog-notice ok";
+          dialogNotice.hidden = false;
+        } else if (asset.isLocalized) {
+          dialogNotice.textContent = i18n.t("shot.trNotice");
+          dialogNotice.className = "dialog-notice ok";
+          dialogNotice.hidden = false;
+        } else if (asset.isFallbackEn) {
+          dialogNotice.textContent = i18n.t("shot.enNotice");
+          dialogNotice.className = "dialog-notice";
+          dialogNotice.hidden = false;
+        } else {
+          dialogNotice.hidden = true;
+        }
+      }
+
+      function openByIndex(idx, opener) {
+        if (idx < 0 || idx >= shotOrder.length) return;
+        currentIndex = idx;
+        if (opener) lastTrigger = opener;
+        renderDialog(shotOrder[currentIndex]);
+        if (!dialog.open && typeof dialog.showModal === "function") {
+          dialog.showModal();
+        }
+      }
+
+      function step(delta) {
+        if (currentIndex === -1) return;
+        const next = (currentIndex + delta + shotOrder.length) % shotOrder.length;
+        openByIndex(next);
+      }
+
+      triggers.forEach(function (btn, idx) {
+        btn.addEventListener("click", function () {
+          openByIndex(idx, btn);
+        });
+      });
+
+      closeBtn.addEventListener("click", function () { dialog.close(); });
+      prevBtn.addEventListener("click", function () { step(-1); });
+      nextBtn.addEventListener("click", function () { step(1); });
+
+      dialog.addEventListener("click", function (ev) {
+        if (ev.target === dialog) dialog.close();
+      });
+
+      dialog.addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowLeft") {
+          ev.preventDefault();
+          step(-1);
+        } else if (ev.key === "ArrowRight") {
+          ev.preventDefault();
+          step(1);
+        }
+      });
+
+      dialog.addEventListener("close", function () {
+        if (lastTrigger && typeof lastTrigger.focus === "function") {
+          lastTrigger.focus();
+        }
+        currentIndex = -1;
+      });
+
+      window.addEventListener("oatec:langchange", function () {
+        if (dialog.open && currentIndex !== -1) {
+          renderDialog(shotOrder[currentIndex]);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
