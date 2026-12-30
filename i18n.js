@@ -13,6 +13,13 @@
    */
   const LOCALIZED_ASSETS = {
     tr: [
+      "credipage.kapak.jpeg",
+      "credipage1.jpeg",
+      "credipage2.jpeg",
+      "credipage3.jpeg",
+      "credipage4.jpeg",
+      "credipage5.jpeg",
+      "credipage6.jpeg",
       "vimeso.kapak.jpeg",
       "vimeso1.jpeg",
       "vimeso2.jpeg",
