@@ -20,6 +20,8 @@
       "credipage4.jpeg",
       "credipage5.jpeg",
       "credipage6.jpeg",
+      "credipage7.jpeg",
+      "credipage8.jpeg",
       "vimeso.kapak.jpeg",
       "vimeso1.jpeg",
       "vimeso2.jpeg",
@@ -49,21 +51,165 @@
   const IMAGE_META = {
     "credipage.kapak.jpeg": {
       group: "credipage",
-      kind: "square",
-      shared: true,
+      kind: "cover",
+      aspect: "1024 / 500",
       tr: {
-        badge: "Yakında",
-        title: "CrediPage",
-        subtitle: "Belge, Fiş ve Hesap Takip Uygulaması",
-        desc: "Metin içermeyen uygulama kapak görseli. Geliştirme aşamasındadır; yerel depolama öncelikli hızlı ve güvenli bir deneyim için hazırlanıyor.",
-        pills: ["Fiş & Belge Tarama", "Barkod / QR & ML Kit", "Yerel SQLite", "Biyometrik Kilit"]
+        badge: "Kapak • CrediPage",
+        title: "Çevrimdışı Veresiye, Cari Hesap & Stok Takibi",
+        subtitle: "%100 Çevrimdışı & Reklamsız • Yerel SQLite • Google Drive Bulut Yedekleme",
+        desc: "Müşteri alacakları, toptancı borçları, barkodlu stok, sesli fiş girişi, WhatsApp PDF ekstreleri ve otomatik Google Drive yedekleme tek uygulamada.",
+        pills: ["%100 Çevrimdışı & Reklamsız", "Yerel SQLite", "Google Drive Yedekleme", "Barkodlu Stok & PDF Ekstre"]
       },
       en: {
-        badge: "Coming Soon",
-        title: "CrediPage",
-        subtitle: "Document, Receipt & Credit Tracker",
-        desc: "Text-free app cover artwork. Currently in development; built for a fast, local-first, and secure mobile experience.",
-        pills: ["Receipt & Doc Scan", "Barcode / QR & ML Kit", "Local SQLite", "Biometric Lock"]
+        badge: "Cover • CrediPage",
+        title: "Offline Shop Credit, Customer Ledger & Stock Tracker",
+        subtitle: "100% Offline & Ad-Free • Local SQLite • Google Drive Cloud Backup",
+        desc: "Manage customer receivables, supplier payables, barcode stock, voice receipt entry, WhatsApp PDF statements, and encrypted Google Drive backups in one app.",
+        pills: ["100% Offline & Ad-Free", "Local SQLite", "Encrypted Cloud Backup", "Barcode Stock & PDF Statements"]
+      }
+    },
+    "credipage1.jpeg": {
+      group: "credipage",
+      kind: "shot",
+      tr: {
+        badge: "CrediPage • 1 / 8",
+        title: "Çevrimdışı Veresiye Defteri",
+        subtitle: "Müşteri Alacaklarını İnternetsiz Anında Takip Edin",
+        desc: "Tüm müşteri bakiyelerini, toplam alacak tutarını ve hızlı arama/filtreleme akışını %100 çevrimdışı yerel SQLite veritabanıyla anında yönetin.",
+        pills: ["Hızlı Arama", "Anlık Bakiyeler", "Çevrimdışı Aktif"]
+      },
+      en: {
+        badge: "CrediPage • 1 / 8",
+        title: "Offline Customer Credit Ledger",
+        subtitle: "Track Customer Balances Instantly Without Internet",
+        desc: "Monitor total receivables, customer balances, and instant search powered by a 100% offline, ad-free local SQLite database.",
+        pills: ["Quick Search", "Real-Time Balances", "Offline Active"]
+      }
+    },
+    "credipage2.jpeg": {
+      group: "credipage",
+      kind: "shot",
+      tr: {
+        badge: "CrediPage • 2 / 8",
+        title: "Toptancı & Borç Takibi",
+        subtitle: "Toptancılara Olan Borçlarınızı Ayrı Sekmede Yönetin",
+        desc: "Tedarikçi bakiyelerini müşteri alacaklarından ayrı defterde tutun; alış faturalarını ve kısmi ödeme geçmişini düzenli olarak izleyin.",
+        pills: ["Ayrı Defterler", "Ödeme Geçmişi", "Toptancı Listesi"]
+      },
+      en: {
+        badge: "CrediPage • 2 / 8",
+        title: "Manage Suppliers & Payables",
+        subtitle: "Track What You Owe to Suppliers in a Separate Ledger",
+        desc: "Keep supplier balances cleanly separated from customer receivables with dedicated purchase and payment records.",
+        pills: ["Separate Debts", "Payment History", "Supplier Directory"]
+      }
+    },
+    "credipage3.jpeg": {
+      group: "credipage",
+      kind: "shot",
+      tr: {
+        badge: "CrediPage • 3 / 8",
+        title: "Detaylı Cari Hesap Ekstresi",
+        subtitle: "Satışları ve Tahsilatları Kaydedin, WhatsApp'tan PDF Paylaşın",
+        desc: "FIFO hesaplama, ödeme sözü tarihleri, emanet takibi ve işlem sonrası tek dokunuşla WhatsApp/SMS özet ve PDF ekstre paylaşımı.",
+        pills: ["PDF Ekstre", "WhatsApp Paylaşım", "Ödeme Sözleri"]
+      },
+      en: {
+        badge: "CrediPage • 3 / 8",
+        title: "Detailed Account Ledger",
+        subtitle: "Record Sales, Payments & Share PDF Statements via WhatsApp",
+        desc: "FIFO cutoff accounting, promised payment dates, deposits, and instant PDF statement or WhatsApp/SMS summary sharing.",
+        pills: ["PDF Statement", "WhatsApp Sharing", "Payment Promises"]
+      }
+    },
+    "credipage4.jpeg": {
+      group: "credipage",
+      kind: "shot",
+      tr: {
+        badge: "CrediPage • 4 / 8",
+        title: "Barkodlu Stok & Fiyat Panosu",
+        subtitle: "Barkod Tarayın, Ürünleri ve Kritik Stok Durumunu İzleyin",
+        desc: "Ürün kataloglarını barkodla yönetin; kritik stok uyarıları ve fiyat korumalı ürün etiketleriyle envanterinizi güncel tutun.",
+        pills: ["Stok Uyarıları", "Fiyat Takibi", "Barkod Tarama"]
+      },
+      en: {
+        badge: "CrediPage • 4 / 8",
+        title: "Barcode Stock & Price Board",
+        subtitle: "Scan Barcodes, Manage Products & Monitor Stock Levels",
+        desc: "Manage product catalogs via barcode scanner with critical stock alerts, stock counters, and price protection indicators.",
+        pills: ["Stock Alerts", "Price Tracking", "Barcode Scanning"]
+      }
+    },
+    "credipage5.jpeg": {
+      group: "credipage",
+      kind: "shot",
+      tr: {
+        badge: "CrediPage • 5 / 8",
+        title: "Barkodla Hızlı Peşin Satış",
+        subtitle: "Barkod Okutarak Anında Satış Yapın, Stoktan Otomatik Düşün",
+        desc: "Mal kabul/stok girişi ve nakit ya da banka havalesiyle hızlı peşin satış işlemlerinde stok miktarını otomatik güncelleyin.",
+        pills: ["Anlık Satış", "Stok Entegrasyonu", "Hızlı Kayıt"]
+      },
+      en: {
+        badge: "CrediPage • 5 / 8",
+        title: "Quick Barcode Cash Sales",
+        subtitle: "Scan Barcode for Instant Cash Sales & Automatic Stock Deduction",
+        desc: "Record stock-in goods receipts and complete instant cash or bank transfer sales with automatic stock deduction.",
+        pills: ["Instant Sales", "Auto Stock Deduction", "Fast Barcode Entries"]
+      }
+    },
+    "credipage6.jpeg": {
+      group: "credipage",
+      kind: "shot",
+      tr: {
+        badge: "CrediPage • 6 / 8",
+        title: "Sesle Veresiye & Fiş Girişi",
+        subtitle: "Konuşarak Ürün, Miktar ve Fiyatları Doğal Şekilde Kaydedin",
+        desc: "Eller serbest ses kaydı ve akıllı ayrıştırma ile konuşulan ürün kalemlerini, miktarları ve tutarları saniyeler içinde taslak fişe dönüştürün.",
+        pills: ["Ses Kaydı", "Anlık Ayrıştırma", "Hızlı Giriş"]
+      },
+      en: {
+        badge: "CrediPage • 6 / 8",
+        title: "Hands-Free Voice Receipt Entry",
+        subtitle: "Speak Naturally to Record Items, Quantities & Prices",
+        desc: "Use speech-to-text and AI-powered parsing to turn spoken items, quantities, and totals into ready-to-confirm receipt drafts.",
+        pills: ["Voice Recording", "Instant Parsing", "Hands-Free Ledger"]
+      }
+    },
+    "credipage7.jpeg": {
+      group: "credipage",
+      kind: "shot",
+      tr: {
+        badge: "CrediPage • 7 / 8",
+        title: "İşletme Raporları & Veri Aktarımı",
+        subtitle: "PDF Kâr Raporu Alın, Excel ve CSV Formatında Dışa Aktarın",
+        desc: "Dönemsel alacak/borç özeti, tahsilat dağılımı, en çok bakiyeli müşteriler, tek tıkla PDF kâr raporu ve Excel (.XLSX) / CSV dışa aktarım.",
+        pills: ["PDF Kâr Raporu", "Excel & CSV Aktar", "En Çok Borçlular"]
+      },
+      en: {
+        badge: "CrediPage • 7 / 8",
+        title: "Business Reports & Data Export",
+        subtitle: "Generate PDF Profit Reports, Export Excel & CSV Instantly",
+        desc: "Review period receivables, payables, cash/bank collections breakdown, top balance customers, and export PDF, Excel (.XLSX), or CSV reports.",
+        pills: ["Business PDF Report", "Excel & CSV Export", "Top Customers"]
+      }
+    },
+    "credipage8.jpeg": {
+      group: "credipage",
+      kind: "shot",
+      tr: {
+        badge: "CrediPage • 8 / 8",
+        title: "Otomatik Google Drive Yedeği",
+        subtitle: "Güvenli, Otomatik Bulut & Yerel Yedek — Verileriniz Asla Kaybolmaz",
+        desc: "Her işlemde otomatik çalışan yedekleme: Google Drive gizli uygulama alanında (drive.appdata) şifreli bulut senkronu ve paylaşılabilir yerel .cbak yedekleri.",
+        pills: ["Google Drive Senkronu", "Şifreli Bulut", "Yerel .cbak Paylaş"]
+      },
+      en: {
+        badge: "CrediPage • 8 / 8",
+        title: "Automatic Google Drive Backup",
+        subtitle: "Secure, Automatic Cloud & Local Backups — Never Lose a Record",
+        desc: "Always-on automatic backup after every transaction using Google Drive's hidden encrypted app space (drive.appdata) plus shareable local .cbak backups.",
+        pills: ["Google Drive Sync", "Encrypted Cloud", "Local .cbak Share"]
       }
     },
     "vimeso.kapak.jpeg": {
@@ -442,14 +588,14 @@
 
       "credipage.iconAlt": "CrediPage uygulama ikonu",
       "credipage.status": "Yakında",
-      "credipage.desc": "Geliştirme aşamasında olan akıllı belge, fiş ve veresiye/hesap takip uygulaması. Yerel depolama öncelikli, hızlı ve güvenli mobil deneyim için hazırlanıyor.",
-      "credipage.f1.title": "Fiş & Belge Tarama",
-      "credipage.f1.desc": "Barkod/QR okuma, cihaz içi metin tanıma (ML Kit) ve PDF oluşturma desteği.",
-      "credipage.f2.title": "Hızlı Giriş ve Takip",
-      "credipage.f2.desc": "Sesli not girişi, yerel hatırlatma bildirimleri ve düzenli kayıt yönetimi.",
-      "credipage.f3.title": "Güvenli Yerel Yapı",
-      "credipage.f3.desc": "Yerel SQLite veritabanı, biyometrik kilit ve güvenli depolama altyapısı.",
-      "credipage.mediaLabel": "CrediPage Kapak Görseli (Yakında)",
+      "credipage.desc": "Esnaf ve küçük işletmeler için %100 çevrimdışı ve reklamsız veresiye, cari hesap, barkodlu stok ve otomatik Google Drive yedekleme uygulaması.",
+      "credipage.f1.title": "Çevrimdışı Cari & Veresiye",
+      "credipage.f1.desc": "Müşteri alacakları, toptancı borçları, FIFO hesaplama ve WhatsApp üzerinden tek dokunuşla PDF ekstre paylaşımı.",
+      "credipage.f2.title": "Barkodlu Stok & Sesli Fiş",
+      "credipage.f2.desc": "Barkod tarama ile hızlı peşin satış, otomatik stok düşüşü, fiyat koruması ve konuşarak eller serbest fiş girişi.",
+      "credipage.f3.title": "Raporlar & Otomatik Yedek",
+      "credipage.f3.desc": "PDF kâr raporu, Excel/CSV dışa aktarım, yerel SQLite veritabanı ve şifreli Google Drive otomatik bulut yedekleme.",
+      "credipage.mediaLabel": "CrediPage Kapak ve Tanıtım Görselleri",
 
       "vimeso.iconAlt": "Vimeso uygulama ikonu",
       "vimeso.desc": "Telefon galerisini hızla temizlemek, benzer fotoğrafları gruplamak ve videoları cihaz içi sıkıştırarak depolama alanı açmak için geliştirilmiş Android uygulaması.",
@@ -594,14 +740,14 @@
 
       "credipage.iconAlt": "CrediPage app icon",
       "credipage.status": "Coming Soon",
-      "credipage.desc": "A smart document, receipt, and credit/account tracker currently in development. Built for a fast, local-first, and secure mobile experience.",
-      "credipage.f1.title": "Receipt & Document Scanning",
-      "credipage.f1.desc": "Barcode/QR scanning, on-device text recognition (ML Kit), and PDF creation support.",
-      "credipage.f2.title": "Quick Entry & Tracking",
-      "credipage.f2.desc": "Voice note entry, local reminder notifications, and organized record management.",
-      "credipage.f3.title": "Secure Local Architecture",
-      "credipage.f3.desc": "Local SQLite database, biometric lock, and secure on-device storage.",
-      "credipage.mediaLabel": "CrediPage Cover Artwork (Coming Soon)",
+      "credipage.desc": "100% offline and ad-free customer credit ledger, supplier payables, barcode stock tracker, voice receipt entry, and encrypted Google Drive backup for small businesses.",
+      "credipage.f1.title": "Offline Credit & Ledger",
+      "credipage.f1.desc": "Customer receivables, supplier payables, FIFO accounting, and one-tap PDF statement sharing via WhatsApp.",
+      "credipage.f2.title": "Barcode Stock & Voice Entry",
+      "credipage.f2.desc": "Fast barcode cash sales, automatic stock deduction, price protection, and hands-free voice receipt entry.",
+      "credipage.f3.title": "Reports & Auto Backup",
+      "credipage.f3.desc": "PDF profit reports, Excel/CSV export, local SQLite database, and encrypted automatic Google Drive cloud backup.",
+      "credipage.mediaLabel": "CrediPage Cover and Promo Visuals",
 
       "vimeso.iconAlt": "Vimeso app icon",
       "vimeso.desc": "An Android app designed to quickly clean your photo gallery, group similar shots, and compress videos on-device to free up storage space.",
