@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zepav & Zepav Pro — 100% Offline Password & Document Vault | Oatec Apps</title>
+  <meta name="description" content="Zepav & Zepav Pro: 100% offline encrypted password and document vault for Android. Zero cloud, zero external servers, zero subscriptions. Scrambled PIN, cognitive lock, stealth covers, and .zpv encrypted backups." />
+  <meta property="og:title" content="Zepav & Zepav Pro — 100% Offline Password Vault" />
+  <meta property="og:description" content="Zero cloud, zero servers, zero subscriptions. Keep your passwords and private documents strictly on your device." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://oatec-apps.github.io/zepav.html" />
+  <meta property="og:image" content="https://oatec-apps.github.io/assets/zepav-pro-icon.png" />
+  <link rel="icon" href="assets/zepav-icon.png" type="image/png" />
+  <style>
+    :root {
+      --bg: #060f1a;
+      --surface: #0b1b2c;
+      --surface-2: #0f243a;
+      --border: rgba(24, 224, 247, 0.22);
+      --text: #eef9fc;
+      --muted: #9bc0cf;
+      --cyan: #18e0f7;
+      --emerald: #10b981;
+      --emerald-bright: #5cf5be;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background:
+        radial-gradient(900px 420px at 50% -10%, rgba(24, 224, 247, 0.16), transparent 65%),
+        radial-gradient(700px 360px at 80% 45%, rgba(16, 185, 129, 0.10), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: min(1040px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lang-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.18s ease;
+    }
+
+    .lang-btn.active,
+    .lang-btn:hover {
+      background: rgba(24, 224, 247, 0.16);
+      color: var(--text);
+      border-color: var(--cyan);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 58px 0 40px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #8df5ff;
+      background: rgba(24, 224, 247, 0.11);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .icons-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 26px;
+    }
+
+    .app-icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(24, 224, 247, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.8vw, 3.3rem);
+      line-height: 1.12;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+    .btn-free {
+      background: linear-gradient(135deg, #18e0f7, #0ea5e9);
+      color: #031520;
+    }
+
+    .btn-pro {
+      background: linear-gradient(135deg, #10b981, #34d399);
+      color: #031814;
+    }
+
+    .section {
+      padding: 40px 0;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      text-align: center;
+      margin-bottom: 26px;
+      font-weight: 750;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(11, 27, 44, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: #d9f8ff;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .plan {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .plan.pro {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.10), var(--surface));
+    }
+
+    .plan-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--cyan);
+    }
+
+    .plan.pro .plan-tag { color: var(--emerald-bright); }
+
+    .plan ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      flex: 1;
+    }
+
+    .plan li::before {
+      content: "✓ ";
+      color: var(--emerald-bright);
+      font-weight: 700;
+    }
+
+    .faq {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    details p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding: 26px 0 38px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="index.html">
+        <img src="assets/zepav-icon.png" alt="Oatec Apps" />
+        <span>Oatec Apps</span>
+      </a>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-tr" type="button" onclick="setLang('tr')">TR</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="badge" data-i18n="badge">100% OFFLINE • ZERO CLOUD • NO SUBSCRIPTION</div>
+      <div class="icons-row">
+        <img class="app-icon" src="assets/zepav-icon.png" alt="Zepav" />
+        <img class="app-icon" src="assets/zepav-pro-icon.png" alt="Zepav Pro" />
+      </div>
+      <h1 data-i18n="heroTitle">Your Passwords Belong<br />Only on Your Device.</h1>
+      <p data-i18n="heroDesc">Zepav is a 100% offline password and encrypted document vault for Android — so private it even blocks screen recording. Start free with Zepav, or go unlimited with Zepav Pro.</p>
+      <div class="cta-group">
+        <a class="btn btn-free" href="https://play.google.com/store/apps/details?id=com.oatec.zepav" target="_blank" rel="noopener" data-i18n="btnFree">Get Zepav (Free) on Google Play</a>
+        <a class="btn btn-pro" href="https://play.google.com/store/apps/details?id=com.oatec.zepav.pro" target="_blank" rel="noopener" data-i18n="btnPro">Get Zepav Pro (Unlimited)</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="featTitle">Why Choose Zepav?</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-i18n="f1t">🔒 Zero Cloud, Zero Servers</h3>
+          <p data-i18n="f1d">Your vault never leaves your phone. No cloud accounts, no external servers, no tracking.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f2t">🔢 Scrambled PIN & Biometrics</h3>
+          <p data-i18n="f2d">Anti-shoulder-surfing keypad combined with hardware biometric lock and screen-capture protection.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f3t">🧠 Cognitive 2nd Factor</h3>
+          <p data-i18n="f3d">Add a mental transformation layer so your real secrets stay safe even if someone knows your PIN.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f4t">🧮 Stealth App Disguises</h3>
+          <p data-i18n="f4d">Mask your vault behind 10+ working covers such as a Calculator, Notepad, or Unit Converter.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f5t">🪪 Encrypted Document Vault</h3>
+          <p data-i18n="f5d">Store IDs, contracts, and private photos encrypted inside Zepav with zero trace in your gallery.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f6t">📦 Decoy Vault & .zpv Backup</h3>
+          <p data-i18n="f6d">Open a separate decoy vault under duress and move your vault easily with password-protected .zpv backups.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="compareTitle">Zepav vs. Zepav Pro</h2>
+      <div class="compare">
+        <div class="plan">
+          <div class="plan-tag" data-i18n="freeTag">Free Starter Edition</div>
+          <h3>Zepav</h3>
+          <ul>
+            <li data-i18n="free1">Up to 8 encrypted entries</li>
+            <li data-i18n="free2">Up to 2 cognitive locks</li>
+            <li data-i18n="free3">Up to 1 encrypted document (3 pages)</li>
+            <li data-i18n="free4">Full offline security & .zpv backup export</li>
+          </ul>
+          <a class="btn btn-free" href="https://play.google.com/store/apps/details?id=com.oatec.zepav" target="_blank" rel="noopener" data-i18n="btnFreeShort">Download Free</a>
+        </div>
+        <div class="plan pro">
+          <div class="plan-tag" data-i18n="proTag">Unlimited • No Subscription</div>
+          <h3>Zepav Pro</h3>
+          <ul>
+            <li data-i18n="pro1">Unlimited passwords & vault entries</li>
+            <li data-i18n="pro2">Unlimited cognitive locks</li>
+            <li data-i18n="pro3">Unlimited encrypted documents & pages</li>
+            <li data-i18n="pro4">One-tap .zpv backup restore from Free</li>
+          </ul>
+          <a class="btn btn-pro" href="https://play.google.com/store/apps/details?id=com.oatec.zepav.pro" target="_blank" rel="noopener" data-i18n="btnProShort">Get Zepav Pro</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="faqTitle">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details>
+          <summary data-i18n="q1">Can I move my data from Free Zepav to Zepav Pro?</summary>
+          <p data-i18n="a1">Yes. Export a password-protected .zpv backup from Zepav Free and restore it inside Zepav Pro in seconds.</p>
+        </details>
+        <details>
+          <summary data-i18n="q2">Does Zepav use any cloud servers or internet?</summary>
+          <p data-i18n="a2">No. Your vault stays strictly on your device. Even screenshots and screen recording are blocked for privacy.</p>
+        </details>
+        <details>
+          <summary data-i18n="q3">Is there a monthly subscription?</summary>
+          <p data-i18n="a3">No. Zepav is free to try, and Zepav Pro is a single purchase with no recurring subscription fees.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2027 Hatice Altınsoy / Oatec Apps</p>
+      <p>
+        <a href="index.html" data-i18n="navHome">Home</a> •
+        <a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a> •
+        <a href="mailto:oatec.apps@proton.me">oatec.apps@proton.me</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const copy = {
+      en: {
+        badge: "100% OFFLINE • ZERO CLOUD • NO SUBSCRIPTION",
+        heroTitle: "Your Passwords Belong<br />Only on Your Device.",
+        heroDesc: "Zepav is a 100% offline password and encrypted document vault for Android — so private it even blocks screen recording. Start free with Zepav, or go unlimited with Zepav Pro.",
+        btnFree: "Get Zepav (Free) on Google Play",
+        btnPro: "Get Zepav Pro (Unlimited)",
+        featTitle: "Why Choose Zepav?",
+        f1t: "🔒 Zero Cloud, Zero Servers",
+        f1d: "Your vault never leaves your phone. No cloud accounts, no external servers, no tracking.",
+        f2t: "🔢 Scrambled PIN & Biometrics",
+        f2d: "Anti-shoulder-surfing keypad combined with hardware biometric lock and screen-capture protection.",
+        f3t: "🧠 Cognitive 2nd Factor",
+        f3d: "Add a mental transformation layer so your real secrets stay safe even if someone knows your PIN.",
+        f4t: "🧮 Stealth App Disguises",
+        f4d: "Mask your vault behind 10+ working covers such as a Calculator, Notepad, or Unit Converter.",
+        f5t: "🪪 Encrypted Document Vault",
+        f5d: "Store IDs, contracts, and private photos encrypted inside Zepav with zero trace in your gallery.",
+        f6t: "📦 Decoy Vault & .zpv Backup",
+        f6d: "Open a separate decoy vault under duress and move your vault easily with password-protected .zpv backups.",
+        compareTitle: "Zepav vs. Zepav Pro",
+        freeTag: "Free Starter Edition",
+        free1: "Up to 8 encrypted entries",
+        free2: "Up to 2 cognitive locks",
+        free3: "Up to 1 encrypted document (3 pages)",
+        free4: "Full offline security & .zpv backup export",
+        btnFreeShort: "Download Free",
+        proTag: "Unlimited • No Subscription",
+        pro1: "Unlimited passwords & vault entries",
+        pro2: "Unlimited cognitive locks",
+        pro3: "Unlimited encrypted documents & pages",
+        pro4: "One-tap .zpv backup restore from Free",
+        btnProShort: "Get Zepav Pro",
+        faqTitle: "Frequently Asked Questions",
+        q1: "Can I move my data from Free Zepav to Zepav Pro?",
+        a1: "Yes. Export a password-protected .zpv backup from Zepav Free and restore it inside Zepav Pro in seconds.",
+        q2: "Does Zepav use any cloud servers or internet?",
+        a2: "No. Your vault stays strictly on your device. Even screenshots and screen recording are blocked for privacy.",
+        q3: "Is there a monthly subscription?",
+        a3: "No. Zepav is free to try, and Zepav Pro is a single purchase with no recurring subscription fees.",
+        navHome: "Home",
+        navPrivacy: "Privacy Policy"
+      },
+      tr: {
+        badge: "%100 ÇEVRİMDIŞI • BULUTSUZ • ABONELİK YOK",
+        heroTitle: "Şifrelerin Yalnızca<br />Senin Telefonunda Kalsın.",
+        heroDesc: "Zepav, Android için %100 çevrimdışı çalışan şifre ve evrak kasasıdır — o kadar gizli ki ekran kaydını bile engeller. Ücretsiz Zepav ile başla, istersen sınırsız Zepav Pro'ya geç.",
+        btnFree: "Zepav'ı İndir (Ücretsiz)",
+        btnPro: "Zepav Pro'ya Geç (Sınırsız)",
+        featTitle: "Neden Zepav?",
+        f1t: "🔒 Sıfır Bulut, Sıfır Sunucu",
+        f1d: "Verilerin telefonundan dışarı çıkmaz. Bulut hesabı, harici sunucu veya takip yoktur.",
+        f2t: "🔢 Karışık PIN & Biyometrik",
+        f2d: "Omuz sörfüne karşı her açılışta değişen tuş takımı, parmak izi ve ekran kaydı engelleme.",
+        f3t: "🧠 Bilişsel 2. Katman Kilit",
+        f3d: "PIN bilinse bile gerçek şifrelerin zihinsel dönüşüm katmanıyla korunmaya devam eder.",
+        f4t: "🧮 Gizli Uygulama Kılıfı",
+        f4d: "Kasanı Hesap Makinesi, Not Defteri veya Birim Çevirici gibi 10+ çalışan kapak arkasına sakla.",
+        f5t: "🪪 Şifreli Evrak & Fotoğraf",
+        f5d: "Kimlik, belge ve özel fotoğraflarını galeride iz bırakmadan AES-256 ile kasada sakla.",
+        f6t: "📦 Yem Kasa & .zpv Yedekleme",
+        f6d: "Farklı PIN ile sahte kasa aç, parola korumalı .zpv yedeğiyle verilerini kolayca taşı.",
+        compareTitle: "Zepav ve Zepav Pro Karşılaştırması",
+        freeTag: "Ücretsiz Başlangıç Sürümü",
+        free1: "En fazla 8 şifreli kayıt",
+        free2: "En fazla 2 bilişsel kilit",
+        free3: "En fazla 1 şifreli evrak (3 sayfa)",
+        free4: "Tam çevrimdışı güvenlik ve .zpv yedekleme",
+        btnFreeShort: "Ücretsiz İndir",
+        proTag: "Sınırsız • Abonelik Yok",
+        pro1: "Sınırsız şifre ve kasa kaydı",
+        pro2: "Sınırsız bilişsel kilit",
+        pro3: "Sınırsız şifreli evrak ve sayfa",
+        pro4: "Ücretsiz sürümden tek tıkla .zpv aktarım",
+        btnProShort: "Zepav Pro'yu Al",
+        faqTitle: "Sıkça Sorulan Sorular",
+        q1: "Ücretsiz Zepav'daki verilerimi Zepav Pro'ya aktarabilir miyim?",
+        a1: "Evet. Ücretsiz sürümden parola korumalı .zpv yedeği alıp Zepav Pro'ya saniyeler içinde geri yükleyebilirsin.",
+        q2: "Zepav herhangi bir bulut sunucu veya internet kullanıyor mu?",
+        a2: "Hayır. Kasan yalnızca cihazında tutulur. Gizlilik için ekran görüntüsü ve ekran kaydı bile engellenir.",
+        q3: "Aylık abonelik ücreti var mı?",
+        a3: "Hayır. Zepav ücretsizdir; Zepav Pro ise aboneliksiz, tek seferlik satın alımla sınırsız kullanım sunar.",
+        navHome: "Ana Sayfa",
+        navPrivacy: "Gizlilik Politikası"
+      }
+    };
+
+    function setLang(lang) {
+      const dict = copy[lang] || copy.en;
+      document.documentElement.lang = lang;
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-tr").classList.toggle("active", lang === "tr");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+    }
+
+    // Tarayici dili Turkce ise otomatik TR ac
+    if ((navigator.language || "").toLowerCase().startsWith("tr")) {
+      setLang("tr");
+    }
+  </script>
+</body>
+</html>
